@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 850" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="g" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#94163a"/><stop offset="1" stop-color="#45061a"/></radialGradient>
+<pattern id="p" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 30a30 30 0 0 1 60 0M10 30a20 20 0 0 1 40 0M20 30a10 10 0 0 1 20 0" fill="none" stroke="#ffe2a0" stroke-opacity=".08" stroke-width="1.5"/></pattern></defs>
+<rect width="600" height="850" fill="url(#g)"/><rect width="600" height="850" fill="url(#p)"/>
+<text x="300" y="470" text-anchor="middle" font-family="Noto Serif TC,Noto Serif CJK TC,serif" font-weight="900" font-size="300" fill="#ffe2a0" fill-opacity=".16">囍</text>
+<g fill="none" stroke="#ffe2a0" stroke-opacity=".7" stroke-width="3" transform="translate(300 600)"><rect x="-34" y="-22" width="68" height="48" rx="8"/><circle r="13" cy="2"/><path d="M-14-22l6-10h16l6 10"/></g>
+<text x="300" y="680" text-anchor="middle" font-family="Georgia,serif" font-size="30" letter-spacing="6" fill="#ffe2a0" fill-opacity=".85">ẢNH CƯỚI 06</text>
+<text x="300" y="718" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="20" fill="#ffe2a0" fill-opacity=".6">Thay bằng ảnh của bạn</text>
+</svg>
