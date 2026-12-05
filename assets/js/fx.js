@@ -1,12 +1,19 @@
-/* Hiệu ứng hạt: pháo giấy, cánh hoa, chữ Hỷ, tia sáng, trái tim */
+/* Hiệu ứng hạt: pháo giấy, cánh hoa, lá, chữ Hỷ, tia sáng, trái tim — màu theo concept (window.FX_PALETTE) */
 (function () {
   'use strict';
   const TAU = Math.PI * 2;
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[(Math.random() * arr.length) | 0];
-  const GOLD = ['#ffe2a0', '#f2c879', '#d9a64e', '#fff1c9', '#e8b458'];
-  const RED = ['#d4495a', '#b8233f', '#f27a8a', '#9b1836'];
-  const PETAL = ['#ffc2b8', '#ff9d8f', '#f7b6ae', '#ffd9cf', '#e86a5f'];
+  const P = Object.assign({
+    gold: ['#ffe2a0', '#f2c879', '#d9a64e', '#fff1c9'],
+    confetti: ['#d4495a', '#b8233f', '#f27a8a'],
+    petal: ['#ffc2b8', '#ff9d8f', '#f7b6ae', '#ffd9cf'],
+    leaf: ['#7fa86b', '#5f9668', '#a9c79a'],
+    heart: ['#d4495a', '#f27a8a', '#b8233f', '#f2c879'],
+    glyph: null, glyphColors: null
+  }, window.FX_PALETTE || {});
+  const GOLD = P.gold, RED = P.confetti, PETAL = P.petal, LEAF = P.leaf;
+  const GLYPH_COL = P.glyphColors || GOLD;
   const HAN_FONT = '"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif';
 
   class FX {
@@ -46,19 +53,22 @@
     spawnAmbient() {
       const w = this.w;
       if (this.ambient === 'intro') {
-        const glyph = Math.random() < .45;
+        const alt = Math.random() < .42;
+        const type = alt ? (P.glyph ? 'glyph' : 'leaf') : 'petal';
         const vy = rand(28, 70);
         this.add({
-          type: glyph ? 'glyph' : 'petal', x: rand(-20, w + 20), y: -30, vx: rand(-8, 8), vy,
+          type, x: rand(-20, w + 20), y: -30, vx: rand(-8, 8), vy,
           sway: rand(12, 30), swayF: rand(.6, 1.4), rot: rand(-.4, .4), vr: rand(-.6, .6), vf: rand(1, 3),
-          size: glyph ? rand(11, 24) : rand(6, 11), color: glyph ? pick(['#f2c879', '#ffe2a0', '#d9a64e', '#b8233f']) : pick(PETAL),
-          alpha: glyph ? rand(.25, .6) : rand(.5, .85), life: (this.h + 80) / vy, fadeIn: 1, fadeOut: 1.2
+          size: type === 'glyph' ? rand(11, 24) : (type === 'leaf' ? rand(7, 12) : rand(6, 11)),
+          color: type === 'glyph' ? pick(GLYPH_COL) : pick(type === 'leaf' ? LEAF : PETAL),
+          alpha: type === 'glyph' ? rand(.25, .55) : rand(.55, .9), life: (this.h + 80) / vy, fadeIn: 1, fadeOut: 1.2
         });
       } else if (this.ambient === 'petals') {
         const vy = rand(30, 60);
+        const isLeaf = Math.random() < .3;
         this.add({
-          type: 'petal', x: rand(0, w), y: -20, vx: rand(-6, 12), vy, sway: rand(14, 30), swayF: rand(.5, 1.2),
-          rot: rand(0, TAU), vr: rand(-1, 1), vf: rand(1.5, 3.5), size: rand(5, 9), color: pick(PETAL),
+          type: isLeaf ? 'leaf' : 'petal', x: rand(0, w), y: -20, vx: rand(-6, 12), vy, sway: rand(14, 30), swayF: rand(.5, 1.2),
+          rot: rand(0, TAU), vr: rand(-1, 1), vf: rand(1.5, 3.5), size: rand(5, 9), color: pick(isLeaf ? LEAF : PETAL),
           alpha: rand(.45, .75), life: (this.h + 60) / vy, fadeIn: 1, fadeOut: 1.5
         });
       }
@@ -120,7 +130,20 @@
         case 'glyph': {
           ctx.font = `900 ${p.size}px ${HAN_FONT}`;
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillStyle = p.color; ctx.fillText('囍', 0, 0);
+          ctx.fillStyle = p.color; ctx.fillText(P.glyph || '♥', 0, 0);
+          break;
+        }
+        case 'leaf': {
+          const s = p.size;
+          ctx.scale(1, .6 + .4 * Math.abs(Math.cos(p.flip)));
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 1.2);
+          ctx.bezierCurveTo(s * .75, -s * .5, s * .6, s * .6, 0, s * 1.1);
+          ctx.bezierCurveTo(-s * .55, s * .5, -s * .7, -s * .55, 0, -s * 1.2);
+          ctx.fillStyle = p.color; ctx.fill();
+          ctx.globalAlpha *= .45;
+          ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(0, s);
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = .8; ctx.stroke();
           break;
         }
         case 'spark': {
@@ -176,13 +199,13 @@
       }
       for (let i = 0; i < 14 * n; i++) {
         const ang = rand(-Math.PI * .85, -Math.PI * .15), sp = rand(200, 520);
-        this.add({ type: 'glyph', x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, g: 300, drag: .97,
-          vr: rand(-2, 2), size: rand(16, 30), color: pick(['#ffe2a0', '#f2c879', '#ff7a6b']), life: rand(2.2, 3.2) });
+        this.add({ type: P.glyph ? 'glyph' : 'leaf', x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, g: 300, drag: .97,
+          vr: rand(-2, 2), vf: rand(2, 5), size: P.glyph ? rand(16, 30) : rand(8, 14), color: pick(P.glyph ? GLYPH_COL : LEAF), life: rand(2.2, 3.2) });
       }
       for (let i = 0; i < 12 * n; i++) {
         const ang = rand(0, TAU), sp = rand(100, 380);
         this.add({ type: 'star', x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, g: 40, drag: .95,
-          vr: rand(-2, 2), size: rand(5, 10), color: '#fff6d6', life: rand(1, 1.8) });
+          vr: rand(-2, 2), size: rand(5, 10), color: GOLD[GOLD.length - 1], life: rand(1, 1.8) });
       }
     }
 
@@ -203,7 +226,7 @@
       for (let i = 0; i < count; i++) {
         const ang = rand(-Math.PI * .9, -Math.PI * .1), sp = rand(120, 360);
         this.add({ type: 'heart', x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, g: -30, drag: .95,
-          sway: rand(10, 30), swayF: rand(.8, 1.6), vr: rand(-1, 1), size: rand(10, 20), color: pick(['#d4495a', '#f27a8a', '#b8233f', '#f2c879']), life: rand(1.4, 2.4) });
+          sway: rand(10, 30), swayF: rand(.8, 1.6), vr: rand(-1, 1), size: rand(10, 20), color: pick(P.heart), life: rand(1.4, 2.4) });
       }
       for (let i = 0; i < 24; i++) {
         const ang = rand(0, TAU), sp = rand(80, 300);

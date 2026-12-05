@@ -12,6 +12,8 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } }
   };
   const fx = new window.FXEngine($('#fx'));
+  const CONCEPT = window.CONCEPT || { id: 'sen', name: '' };
+  const preview = document.documentElement.classList.contains('is-preview');
 
   /* ---------- Dữ liệu ngày giờ ---------- */
   const EV = W.event;
@@ -32,6 +34,17 @@
   const params = new URLSearchParams(location.search);
   const guest = (params.get('to') || params.get('khach') || '').trim().slice(0, 60);
 
+  /* ---------- Nút đổi mẫu (chỉ hiện khi chưa chốt concept trong cấu hình) ---------- */
+  function initSwitcher() {
+    const pill = $('#switchPill');
+    if (!pill || preview || W.concept) return;
+    const q = new URLSearchParams();
+    if (guest) q.set('to', guest);
+    pill.href = './' + (q.toString() ? `?${q}` : '');
+    $('#conceptName').textContent = CONCEPT.name || '';
+    pill.hidden = false;
+  }
+
   /* ---------- Gắn nội dung ---------- */
   function bindContent() {
     $$('[data-t]').forEach((n) => { n.textContent = resolve(n.dataset.t); });
@@ -43,16 +56,16 @@
   /* ---------- Khung giấy (caps SVG) ---------- */
   const CAP = {
     tab: '<svg class="paper-cap paper-cap--top" viewBox="0 0 500 80" aria-hidden="true"><path class="pc-fill" d="M2.5 80V62Q2.5 50 15 50H90Q104 50 104 36Q104 2.5 136 2.5H364Q396 2.5 396 36Q396 50 410 50H485Q497.5 50 497.5 62V80Z"/><path class="pc-stroke" d="M2.5 80V62Q2.5 50 15 50H90Q104 50 104 36Q104 2.5 136 2.5H364Q396 2.5 396 36Q396 50 410 50H485Q497.5 50 497.5 62V80"/></svg>',
+    round: '<svg class="paper-cap paper-cap--top" viewBox="0 0 500 60" aria-hidden="true"><path class="pc-fill" d="M2.5 60V40Q2.5 2.5 40 2.5H460Q497.5 2.5 497.5 40V60Z"/><path class="pc-stroke" d="M2.5 60V40Q2.5 2.5 40 2.5H460Q497.5 2.5 497.5 40V60"/></svg>',
     ruyi: '<svg class="paper-cap paper-cap--bottom" viewBox="0 0 500 140" aria-hidden="true"><path class="pc-fill" d="M2.5 0V28C2.5 66 66 76 136 87C196 97 234 112 250 137.5C266 112 304 97 364 87C434 76 497.5 66 497.5 28V0Z"/><path class="pc-stroke" d="M2.5 0V28C2.5 66 66 76 136 87C196 97 234 112 250 137.5C266 112 304 97 364 87C434 76 497.5 66 497.5 28V0"/></svg>'
   };
   function buildPapers() {
     $$('.paper').forEach((p) => {
       const body = $('.paper-body', p);
-      if (p.dataset.top === 'tab') body.insertAdjacentHTML('beforebegin', CAP.tab);
-      if (p.dataset.bottom === 'ruyi') body.insertAdjacentHTML('afterend', CAP.ruyi);
-      if (p.dataset.bottom === 'tab') {
-        body.insertAdjacentHTML('afterend', CAP.tab.replace('paper-cap--top', 'paper-cap--bottom paper-cap--flip'));
-      }
+      const top = CAP[p.dataset.top], bottom = p.dataset.bottom;
+      if (top) body.insertAdjacentHTML('beforebegin', top);
+      if (bottom === 'ruyi') body.insertAdjacentHTML('afterend', CAP.ruyi);
+      else if (CAP[bottom]) body.insertAdjacentHTML('afterend', CAP[bottom].replace('paper-cap--top', 'paper-cap--bottom paper-cap--flip'));
     });
   }
 
@@ -99,7 +112,7 @@
     document.body.classList.add('is-open');
     intro.classList.add('is-leaving');
     setTimeout(() => fx.rain(90), 500);
-    setTimeout(() => { intro.remove(); fx.setAmbient('petals'); Toasts.start(); }, reduced ? 200 : 1500);
+    setTimeout(() => { intro.remove(); fx.setAmbient('petals'); Toasts.start(); AutoScroll.arm(); }, reduced ? 200 : 1500);
     Music.showButton();
   }
 
@@ -355,7 +368,7 @@
   /* =======================================================================
      TIỆN ÍCH LỜI CHÚC
      ======================================================================= */
-  const SEALS = ['#a3193b', '#84102c', '#9b2d3a', '#8f5a12', '#6c0b25', '#b8233f', '#8a1f4a'];
+  const SEALS = CONCEPT.seals || ['#557a36', '#6f8f4e', '#c25f7c', '#4d7a5a'];
   const sealColor = (s) => { let h = 0; for (const ch of s) h = (h * 31 + ch.codePointAt(0)) >>> 0; return SEALS[h % SEALS.length]; };
   const initials = (name) => {
     const w = name.trim().split(/\s+/).filter(Boolean);
@@ -725,7 +738,7 @@
      ======================================================================= */
   const Music = (() => {
     const audio = $('#bgm'), btn = $('#musicBtn');
-    let available = Boolean(W.music);
+    let available = Boolean(W.music) && !preview;
     if (available) {
       audio.src = W.music;
       fetch(W.music, { method: 'HEAD' }).then((r) => { if (!r.ok) throw 0; }).catch(() => { available = false; btn.hidden = true; });
@@ -736,8 +749,90 @@
     btn.addEventListener('click', () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) { audio.dataset.resume = '1'; audio.pause(); } else if (!document.hidden && audio.dataset.resume) { delete audio.dataset.resume; audio.play().catch(() => {}); } });
     return {
-      play() { if (!available) return; audio.volume = .55; audio.play().catch(() => {}); },
-      showButton() { if (available) btn.hidden = false; sync(); }
+      play() { if (!available || preview) return; audio.volume = .55; audio.play().catch(() => {}); },
+      showButton() { if (available && !preview) btn.hidden = false; sync(); }
+    };
+  })();
+
+  /* =======================================================================
+     TỰ CUỘN — khi khách không thao tác vài giây, thiệp tự trượt xuống chậm rãi.
+     Chạm, cuộn chuột, bấm phím hay kéo thanh cuộn đều dừng lại ngay;
+     rảnh tay tiếp thì tự chạy lại. Nút nổi để bật/tắt hẳn.
+     ======================================================================= */
+  const AutoScroll = (() => {
+    const btn = $('#autoBtn'), tip = $('#autoTip');
+    const KEY = 'wedding_autoscroll_v1';
+    const cfg = W.autoScroll || {};
+    const IDLE = (cfg.idleSeconds || 5) * 1000;
+    const root = document.documentElement;
+    let enabled = !preview && cfg.enabled !== false && store.get(KEY, !reduced);
+    let armed = false, running = false, raf = 0, last = 0, pos = 0, idleT = 0, tipT = 0, tipShown = false;
+
+    const speed = () => (cfg.speed || Math.max(30, Math.min(56, innerHeight / 15)));
+    const maxY = () => root.scrollHeight - innerHeight;
+    const busy = () => document.hidden || root.classList.contains('modal-open')
+      || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
+
+    function paint() {
+      btn.classList.toggle('is-running', running);
+      btn.setAttribute('aria-pressed', String(enabled));
+      btn.setAttribute('aria-label', running ? 'Dừng tự cuộn' : (enabled ? 'Tự cuộn đang bật' : 'Bật tự cuộn'));
+    }
+    function frame(t) {
+      if (!running) return;
+      const dt = Math.min(0.05, (t - last) / 1000); last = t;
+      if (busy()) { stop(); schedule(); return; }
+      pos = Math.min(maxY(), pos + speed() * dt);
+      window.scrollTo(0, pos);
+      if (pos >= maxY() - 1) { stop(); return; }
+      raf = requestAnimationFrame(frame);
+    }
+    function start() {
+      if (running || !enabled || !armed || busy() || scrollY >= maxY() - 2) return;
+      running = true; pos = scrollY; last = performance.now();
+      root.style.scrollBehavior = 'auto';
+      paint();
+      if (!tipShown) {
+        tipShown = true; btn.classList.add('show-tip');
+        clearTimeout(tipT); tipT = setTimeout(() => btn.classList.remove('show-tip'), 3800);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() {
+      if (!running) return;
+      running = false; cancelAnimationFrame(raf);
+      root.style.scrollBehavior = '';
+      btn.classList.remove('show-tip');
+      paint();
+    }
+    function schedule(ms = IDLE) {
+      clearTimeout(idleT);
+      if (enabled && armed) idleT = setTimeout(start, ms);
+    }
+    function onUser(e) {
+      if (e && e.target && e.target.closest && e.target.closest('#autoBtn')) return;
+      stop(); schedule();
+    }
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, onUser, { passive: true }));
+    addEventListener('scroll', () => {
+      if (!armed) return;
+      if (running) { if (Math.abs(scrollY - pos) > 6) onUser(); } // kéo thanh cuộn
+      else schedule();
+    }, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else schedule(); });
+
+    btn.addEventListener('click', () => {
+      if (running) { enabled = false; stop(); clearTimeout(idleT); }
+      else { enabled = true; if (scrollY >= maxY() - 2) window.scrollTo(0, 0); setTimeout(start, 60); }
+      store.set(KEY, enabled); paint();
+    });
+
+    return {
+      arm() {
+        if (preview) return;
+        armed = true; btn.hidden = false; paint();
+        schedule(cfg.firstDelaySeconds != null ? cfg.firstDelaySeconds * 1000 : IDLE);
+      }
     };
   })();
 
@@ -745,6 +840,7 @@
      KHỞI ĐỘNG
      ======================================================================= */
   bindContent();
+  initSwitcher();
   buildPapers();
   initIntro();
   initReveal();

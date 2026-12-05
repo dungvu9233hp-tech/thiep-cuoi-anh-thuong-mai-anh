@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="vi" data-concept="sen">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anh Thương &amp; Mai Anh · Thiệp cưới</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến dự lễ thành hôn của Anh Thương &amp; Mai Anh — 04.01.2027 tại Sen Vang Palace, Phú Thọ.">
+  <meta name="theme-color" content="#f3eedc">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Anh Thương &amp; Mai Anh · Thiệp mời cưới">
+  <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng gia đình chúng tôi — 04.01.2027.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <script src="assets/js/wedding.config.js"></script>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search), list = ['sen', 'la', 'phuong'];
+      var c = (q.get('c') || '').toLowerCase();
+      if (list.indexOf(c) < 0) c = list.indexOf((window.WEDDING || {}).concept) >= 0 ? window.WEDDING.concept : 'sen';
+      var d = document.documentElement;
+      d.dataset.concept = c;
+      if (q.get('preview') === '1') d.classList.add('is-preview');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Be+Vietnam+Pro:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;500;700&display=swap&subset=vietnamese">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E5%9B%8D&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/concepts.css">
+</head>
+<body class="is-locked">
+
+<!-- ===================== SVG SPRITE (dùng chung) ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="clipHero" clipPathUnits="objectBoundingBox"><path d="M0,1 L0,0 H1 V1 Z"/></clipPath>
+  </defs>
+  <symbol id="corner" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+    <path d="M4 58V16Q4 4 16 4H58"/>
+    <path d="M10 58V20Q10 10 20 10H58" stroke-width=".8"/>
+    <path d="M18 34C18 24 28 19 33 24C37 28 34 33 29.5 32.5C26.5 32 26 28.5 28.5 27.5"/>
+    <path d="M34 18C26 17 20 22 20 28"/>
+  </symbol>
+  <!-- timeline icons -->
+  <symbol id="ic-altar" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21h20l-2.5 6h-15z"/><path d="M12 21V11M16 21V8M20 21V11"/><path d="M16 8c-1.5-1.2-1.5-2.6 0-3.8M12 11c-1.2-1-1.2-2.2 0-3.2M20 11c1.2-1 1.2-2.2 0-3.2"/></symbol>
+  <symbol id="ic-car" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22v-3.5l2.5-5.5c.6-1.3 1.6-2 3-2h13c1.4 0 2.4.7 3 2L28 18.5V22z"/><circle cx="10" cy="23" r="2.6"/><circle cx="22" cy="23" r="2.6"/><path d="M16 9.2c-1.3-1.6-3.6-.6-3-1.1-.3-1.6 1.4-2.8 3-1.3 1.6-1.5 3.3-.3 3 1.3-.6 1.6-3 2.7-3 2.7"/></symbol>
+  <symbol id="ic-home" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14L16 5l12 9"/><path d="M7 12.5V27h18V12.5"/><path d="M13 27v-7h6v7"/><path d="M3 9.5c2 .5 3 1.5 3.5 3M29 9.5c-2 .5-3 1.5-3.5 3"/></symbol>
+  <symbol id="ic-guests" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="4"/><circle cx="22" cy="12" r="3.2"/><path d="M3.5 26c.6-5 3.6-8 7.5-8s6.9 3 7.5 8M17.5 19.5c1.2-1.2 2.7-1.8 4.5-1.8 3.2 0 5.6 2.6 6 7"/></symbol>
+  <symbol id="ic-rings" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="19" r="7"/><circle cx="20" cy="19" r="7"/><path d="M9.5 9l2.5-3.5h3L17.5 9 14 12.5z"/></symbol>
+  <symbol id="ic-cheers" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h7l-.6 6a3 3 0 01-5.8 0z" transform="rotate(-12 9.5 12)"/><path d="M19 6h7l-.6 6a3 3 0 01-5.8 0z" transform="rotate(12 22.5 12)"/><path d="M10 15.5l1.2 9M22 15.5l-1.2 9M8 25h6M18 25h6"/><path d="M16 3v2.5M13.5 4l1 1.6M18.5 4l-1 1.6"/></symbol>
+  <symbol id="ic-cake" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 27h20M7.5 27v-6h17v6M10 21v-5h12v5M12.5 16v-4h7v4"/><path d="M16 12V9"/><path d="M16 7.6c-.9-.8-1.8-1.6 0-3.6 1.8 2 .9 2.8 0 3.6z"/><path d="M7.5 23.5c1.4 1 2.8 1 4.2 0s2.8-1 4.3 0 2.8 1 4.3 0 2.8-1 4.2 0"/></symbol>
+  <symbol id="ic-feast" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h24a12 9 0 01-24 0z"/><path d="M11 26.5h10"/><path d="M20 5L13 15M25 7l-8 8"/><path d="M9 13c0-2 1.5-2 1.5-4M13 12c0-2 1.5-2 1.5-4"/></symbol>
+  <symbol id="ic-toast" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h8v6a4 4 0 01-8 0z"/><path d="M13 14v10M9 27h8"/><path d="M21 13l3-3M23 17h4M21 9l1-4"/></symbol>
+  <symbol id="ic-moon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5.5A10.5 10.5 0 1026.5 21 8.5 8.5 0 0120 5.5z"/><path d="M25 5v4M23 7h4M28 12.5v2M27 13.5h2"/></symbol>
+  <symbol id="ic-tap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.5V6.2a1.6 1.6 0 013.2 0v5.3M12.2 10.6V9.2a1.6 1.6 0 013.2 0v2.3M15.4 11a1.6 1.6 0 013.2 0v3.6c0 4-2.6 7-6.4 7h-.9c-2.3 0-3.8-1-5-2.7l-2.4-3.5a1.6 1.6 0 012.5-2L9 15.6"/><path d="M10.6 1.2v1.6M6.6 3l1.1 1.1M14.6 3l-1.1 1.1" stroke-width="1.3"/></symbol>
+  <symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="ic-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 17.2s-2.6-1.6-2.6-3.3c0-.9.7-1.5 1.4-1.5.6 0 1 .3 1.2.7.2-.4.6-.7 1.2-.7.7 0 1.4.6 1.4 1.5 0 1.7-2.6 3.3-2.6 3.3z"/></symbol>
+  <symbol id="ic-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.6.7-1.5 2.2-2.6 4.3-2.6 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="ic-scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></symbol>
+  <symbol id="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="6" width="3.4" height="12" rx="1.2"/><rect x="13.6" y="6" width="3.4" height="12" rx="1.2"/></symbol>
+  <symbol id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+</svg>
+<!-- hình vẽ riêng của từng concept (concepts.js điền vào) -->
+<svg id="csprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"></svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<a class="switch-pill" id="switchPill" href="./" hidden><svg aria-hidden="true"><use href="#ic-grid"/></svg><span>Mẫu <b id="conceptName"></b> · Đổi mẫu</span></a>
+
+<!-- ===================== INTRO / PHONG BÌ ===================== -->
+<div id="intro" class="intro" aria-label="Thiệp mời">
+  <div class="intro-art" id="introArt" aria-hidden="true"></div>
+  <div class="intro-frame" aria-hidden="true">
+    <svg class="if-c if-tl"><use href="#corner"/></svg><svg class="if-c if-tr"><use href="#corner"/></svg>
+    <svg class="if-c if-bl"><use href="#corner"/></svg><svg class="if-c if-br"><use href="#corner"/></svg>
+  </div>
+  <div class="intro-inner">
+    <p class="intro-kicker">Trân trọng kính mời</p>
+    <h1 class="intro-names">
+      <span data-t="groom.short"></span>
+      <em>&amp;</em>
+      <span data-t="bride.short"></span>
+    </h1>
+
+    <div class="env-stage">
+      <div class="env-glow" aria-hidden="true"></div>
+      <p class="env-hint" aria-hidden="true"><span>✦</span> Chạm vào phong thư để mở <span>✦</span></p>
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Chạm để mở thiệp">
+        <div class="env-back"></div>
+
+        <div class="env-letter" aria-hidden="true">
+          <div class="env-letter-in">
+            <span class="mk env-letter-xi"><svg><use href="#mk"/></svg></span>
+            <p class="env-letter-script">Ngày chung đôi</p>
+            <p class="env-letter-names"><span data-t="groom.short"></span> &amp; <span data-t="bride.short"></span></p>
+            <p class="env-letter-date" data-t="event.dateDots"></p>
+          </div>
+        </div>
+
+        <svg class="env-front" id="envFront" viewBox="0 0 420 280" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+        <div class="env-flap" aria-hidden="true">
+          <svg id="envFlap" viewBox="0 0 420 172" preserveAspectRatio="none"></svg>
+        </div>
+
+        <span class="env-shine" aria-hidden="true"></span>
+        <button class="env-seal" id="sealBtn" type="button" aria-label="Mở thiệp">
+          <span class="seal-ripple" aria-hidden="true"></span>
+          <span class="seal-ripple seal-ripple--2" aria-hidden="true"></span>
+          <span class="mk"><svg><use href="#mk"/></svg></span>
+        </button>
+        <svg class="tap-hand" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-tap"/></svg>
+      </div>
+    </div>
+
+    <p class="intro-guest">Thân mời<strong id="guestName">Quý khách</strong></p>
+    <button class="btn-open" id="openBtn" type="button"><span>Mở thiệp</span></button>
+  </div>
+  <div class="intro-flash" aria-hidden="true"></div>
+</div>
+
+<!-- ===================== NỘI DUNG THIỆP ===================== -->
+<main id="invite" class="invite">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-paper">
+      <div class="hero-head">
+        <div class="hero-head-art" id="heroHeadArt" aria-hidden="true"></div>
+        <p class="hero-kicker"></p>
+        <div class="couple-names">
+          <div class="cn cn--groom">
+            <small>Chú rể</small>
+            <b data-t="groom.short"></b>
+          </div>
+          <span class="cn-mid" aria-hidden="true"><span class="mk cn-xi"><svg><use href="#mk"/></svg></span><em class="cn-amp">&amp;</em></span>
+          <div class="cn cn--bride">
+            <small>Cô dâu</small>
+            <b data-t="bride.short"></b>
+          </div>
+        </div>
+        <p class="hero-date"><span data-t="event.weekday"></span><b data-t="event.dateDots"></b><span data-t="event.time"></span></p>
+      </div>
+      <div class="hero-frame">
+        <div class="hero-photo"><img data-src="heroPhoto" alt="Ảnh cưới" fetchpriority="high"></div>
+        <svg class="hero-frame-line" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 H1 V1 H0 Z"/></svg>
+        <div class="hero-frame-art" id="heroFrameArt" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THÔNG TIN LỄ CƯỚI -->
+  <section class="band band--info" id="info">
+    <svg class="deco deco--tr" aria-hidden="true"><use href="#blossom"/></svg>
+    <div class="paper rv" data-top="tab" data-bottom="ruyi">
+      <div class="paper-body on-paper">
+        <h2 class="paper-title">Thông tin lễ cưới</h2>
+        <div class="parents">
+          <div>
+            <small>Nhà trai</small>
+            <p>Ông <b data-t="groom.father"></b></p>
+            <p>Bà <b data-t="groom.mother"></b></p>
+          </div>
+          <div>
+            <small>Nhà gái</small>
+            <p>Ông <b data-t="bride.father"></b></p>
+            <p>Bà <b data-t="bride.mother"></b></p>
+          </div>
+        </div>
+        <p class="announce">Hai gia đình trân trọng báo tin lễ thành hôn của hai con chúng tôi</p>
+        <div class="big-names">
+          <span class="rv" data-t="groom.full"></span>
+          <em class="rv" style="--d:.15s">&amp;</em>
+          <span class="rv" style="--d:.3s" data-t="bride.full"></span>
+        </div>
+        <p class="ceremony-kicker">Lễ thành hôn</p>
+        <p class="ceremony-venue" data-t="event.venue.name"></p>
+        <div class="when-row"><span>Vào lúc <b data-t="event.time"></b></span><span data-t="event.weekday"></span></div>
+        <div class="date-block">
+          <span class="date-day" data-t="event.day"></span>
+          <span class="date-rest"><span data-t="event.month"></span><span data-t="event.year"></span></span>
+        </div>
+        <p class="lunar">(<span data-t="event.lunar"></span>)</p>
+        <span class="mk paper-xi" aria-hidden="true"><svg><use href="#mk"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALBUM -->
+  <section class="band band--album" id="album">
+    <svg class="deco deco--bl" aria-hidden="true"><use href="#blossom"/></svg>
+    <svg class="deco deco--tr2" aria-hidden="true"><use href="#blossom"/></svg>
+    <header class="sec-head rv">
+      <p class="sec-kicker">Khoảnh khắc</p>
+      <h2 class="sec-title">Album ảnh</h2>
+      <div class="sec-orn"><span class="mk"><svg><use href="#mk"/></svg></span></div>
+    </header>
+    <div class="coverflow rv" style="--d:.1s">
+      <div class="cf-stage" id="cf" tabindex="0" aria-roledescription="carousel" aria-label="Album ảnh cưới"></div>
+      <button class="cf-nav cf-nav--prev" id="cfPrev" type="button" aria-label="Ảnh trước"><svg><use href="#ic-chev"/></svg></button>
+      <button class="cf-nav cf-nav--next" id="cfNext" type="button" aria-label="Ảnh sau"><svg><use href="#ic-chev"/></svg></button>
+    </div>
+    <div class="cf-meta rv" style="--d:.2s">
+      <p class="cf-caption" id="cfCaption" aria-live="polite"></p>
+      <div class="cf-dots" id="cfDots"></div>
+      <p class="cf-hint">Vuốt để xem · chạm vào ảnh để phóng to</p>
+    </div>
+  </section>
+
+  <!-- TIỆC CƯỚI / ĐẾM NGƯỢC / LỊCH -->
+  <section class="band band--event" id="event">
+    <div class="paper rv" data-top="tab" data-bottom="ruyi">
+      <div class="paper-body on-paper">
+        <h2 class="paper-title paper-title--sm">Tiệc cưới sẽ diễn ra vào lúc</h2>
+        <div class="when-row when-row--strong"><b data-t="event.time"></b><b data-t="event.weekday"></b></div>
+        <div class="date-block">
+          <span class="date-day" data-t="event.day"></span>
+          <span class="date-rest"><span data-t="event.month"></span><span data-t="event.year"></span></span>
+        </div>
+        <p class="lunar">(<span data-t="event.lunar"></span>)</p>
+
+        <div class="moments">
+          <div><small>Đón khách</small><b data-t="event.welcome"></b></div>
+          <span class="moments-dot" aria-hidden="true"></span>
+          <div><small>Khai tiệc</small><b data-t="event.banquet"></b></div>
+        </div>
+
+        <h3 class="mini-title">Cùng đếm ngược</h3>
+        <div class="countdown" id="countdown">
+          <div class="cd-box"><b class="cd-num" id="cdD">0</b><span class="cd-lbl">Ngày</span></div>
+          <div class="cd-box"><b class="cd-num" id="cdH">00</b><span class="cd-lbl">Giờ</span></div>
+          <div class="cd-box"><b class="cd-num" id="cdM">00</b><span class="cd-lbl">Phút</span></div>
+          <div class="cd-box"><b class="cd-num" id="cdS">00</b><span class="cd-lbl">Giây</span></div>
+        </div>
+        <p class="cd-done" id="cdDone" hidden>Hôn lễ đã diễn ra — cảm ơn bạn đã luôn ở bên chúng tôi!</p>
+
+        <div class="cal" id="calendar"></div>
+
+        <div class="event-actions">
+          <div class="addcal">
+            <button class="btn-link" id="addCalBtn" type="button" aria-expanded="false"><svg><use href="#ic-cal"/></svg>Thêm vào lịch</button>
+            <div class="addcal-menu" id="addCalMenu" hidden>
+              <a id="gcalLink" target="_blank" rel="noopener">Google Calendar</a>
+              <button type="button" id="icsBtn">Apple / Outlook (.ics)</button>
+            </div>
+          </div>
+          <button class="btn-primary" type="button" data-open="rsvpModal"><span>Xác nhận tham dự</span></button>
+        </div>
+        <span class="mk paper-xi" aria-hidden="true"><svg><use href="#mk"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ĐỊA ĐIỂM -->
+  <section class="band band--venue" id="venue">
+    <svg class="deco deco--tr" aria-hidden="true"><use href="#blossom"/></svg>
+    <svg class="deco deco--bl" aria-hidden="true"><use href="#blossom"/></svg>
+    <header class="sec-head rv">
+      <p class="sec-kicker">Địa điểm</p>
+      <h2 class="sec-title">Tiệc cưới sẽ tổ chức tại</h2>
+      <div class="sec-orn"><span class="mk"><svg><use href="#mk"/></svg></span></div>
+    </header>
+    <div class="venue-name rv">
+      <b data-t="event.venue.name"></b>
+      <span data-t="event.venue.address"></span>
+    </div>
+    <div class="map-frame rv" style="--d:.1s">
+      <iframe id="mapFrame" title="Bản đồ địa điểm tiệc cưới" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="center rv" style="--d:.2s">
+      <a class="btn-gold" id="dirLink" target="_blank" rel="noopener"><svg><use href="#ic-pin"/></svg>Chỉ đường</a>
+    </div>
+  </section>
+
+  <!-- LỊCH TRÌNH -->
+  <section class="band band--timeline" id="timeline">
+    <div class="paper rv" data-top="tab" data-bottom="tab">
+      <div class="paper-body on-paper">
+        <h2 class="paper-title">Lịch trình ngày cưới</h2>
+        <ol class="tl" id="tl"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SỔ LƯU BÚT -->
+  <section class="band band--guestbook" id="guestbook">
+    <svg class="deco deco--tr" aria-hidden="true"><use href="#blossom"/></svg>
+    <svg class="deco deco--bl" aria-hidden="true"><use href="#blossom"/></svg>
+    <header class="sec-head rv">
+      <p class="sec-kicker">Gửi gắm yêu thương</p>
+      <h2 class="sec-title">Sổ lưu bút</h2>
+      <div class="sec-orn"><span class="mk"><svg><use href="#mk"/></svg></span></div>
+    </header>
+
+    <form class="letter rv" id="wishForm" novalidate>
+      <svg class="letter-corner lc-tl" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="letter-corner lc-tr" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="letter-corner lc-bl" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="letter-corner lc-br" aria-hidden="true"><use href="#corner"/></svg>
+
+      <div class="letter-head">
+        <span class="letter-xi"><span class="mk"><svg><use href="#mk"/></svg></span></span>
+        <p class="letter-to">Thân gửi <span data-t="groom.short"></span> &amp; <span data-t="bride.short"></span></p>
+      </div>
+
+      <label class="field" id="fName">
+        <input id="wName" name="name" type="text" maxlength="60" autocomplete="name" placeholder=" " required>
+        <span class="field-label">Tên của bạn</span>
+        <span class="field-bar"></span>
+        <span class="field-err" aria-live="polite"></span>
+      </label>
+
+      <label class="field field--area" id="fMsg">
+        <textarea id="wMsg" name="message" maxlength="500" rows="4" placeholder=" " required></textarea>
+        <span class="field-label">Lời chúc gửi cô dâu &amp; chú rể</span>
+        <span class="field-bar"></span>
+        <span class="field-err" aria-live="polite"></span>
+      </label>
+
+      <div class="letter-tools">
+        <span class="tools-label">✦ Gợi ý</span>
+        <div class="chips" id="chips"></div>
+        <span class="counter" id="wCount">0/500</span>
+      </div>
+
+      <input class="hp" type="text" name="website" id="wHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="letter-foot">
+        <span class="letter-sign">Kính bút</span>
+        <button class="btn-seal" id="wSend" type="submit">
+          <span class="seal-dot"><span class="mk"><svg><use href="#mk"/></svg></span></span>
+          <span class="btn-seal-txt">Gửi lời chúc</span>
+        </button>
+      </div>
+      <p class="form-status" id="wStatus" role="status"></p>
+      <div class="stamp" aria-hidden="true"><span>Đã gửi</span><small>♥</small></div>
+    </form>
+
+    <div class="wish-board rv" style="--d:.1s">
+      <div class="wish-board-head">
+        <h3><b id="wTotal">0</b> lời chúc phúc</h3>
+        <span class="live" id="liveBadge" hidden><i></i>Trực tiếp</span>
+      </div>
+      <ul class="wish-list" id="wishList" aria-live="polite"></ul>
+      <p class="wish-empty" id="wishEmpty" hidden>Hãy là người đầu tiên gửi lời chúc đến cô dâu &amp; chú rể ♥</p>
+      <div class="center"><button class="btn-ghost" id="wMore" type="button" hidden>Xem thêm lời chúc</button></div>
+    </div>
+  </section>
+
+  <!-- HỘP QUÀ MỪNG -->
+  <section class="band band--gift" id="gift">
+    <header class="sec-head rv">
+      <p class="sec-kicker">Gửi trao yêu thương</p>
+      <h2 class="sec-title">Hộp quà mừng</h2>
+      <div class="sec-orn"><span class="mk"><svg><use href="#mk"/></svg></span></div>
+    </header>
+    <div class="gift-envs rv" style="--d:.1s">
+      <button class="genv genv--l" type="button" data-gift="groom" aria-label="Mừng cưới chú rể">
+        <span class="genv-body">
+          <svg class="genv-flora" aria-hidden="true"><use href="#blossom"/></svg>
+          <span class="genv-flap"></span>
+          <span class="genv-xi"><span class="mk"><svg><use href="#mk"/></svg></span></span>
+        </span>
+        <span class="genv-label">Mừng chú rể</span>
+      </button>
+      <button class="genv genv--r" type="button" data-gift="bride" aria-label="Mừng cưới cô dâu">
+        <span class="genv-body">
+          <svg class="genv-flora" aria-hidden="true"><use href="#blossom"/></svg>
+          <span class="genv-flap"></span>
+          <span class="genv-xi"><span class="mk"><svg><use href="#mk"/></svg></span></span>
+        </span>
+        <span class="genv-label">Mừng cô dâu</span>
+      </button>
+    </div>
+    <p class="gift-hint">Nhấn vào phong bao để mở</p>
+  </section>
+
+  <footer class="footer">
+    <p class="footer-script">Thank you</p>
+    <p class="footer-note" data-t="footerNote"></p>
+    <p class="footer-names"><span data-t="groom.short"></span> <span class="mk"><svg><use href="#mk"/></svg></span> <span data-t="bride.short"></span></p>
+    <div class="footer-art" id="footerArt" aria-hidden="true"></div>
+  </footer>
+</main>
+
+<!-- ===================== NỔI ===================== -->
+<button class="music-btn" id="musicBtn" type="button" aria-label="Bật/tắt nhạc" hidden>
+  <svg><use href="#ic-music"/></svg>
+</button>
+<button class="auto-btn" id="autoBtn" type="button" aria-label="Tự cuộn thiệp" aria-pressed="false" hidden>
+  <svg class="ab-on" aria-hidden="true"><use href="#ic-pause"/></svg>
+  <svg class="ab-off" aria-hidden="true"><use href="#ic-scroll"/></svg>
+  <span class="ab-tip" id="autoTip">Đang tự cuộn · chạm để dừng</span>
+</button>
+<audio id="bgm" loop preload="none"></audio>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- RSVP -->
+<div class="modal" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="modal-x" type="button" data-close aria-label="Đóng"><svg><use href="#ic-close"/></svg></button>
+    <div class="modal-head">
+      <span class="modal-xi"><span class="mk"><svg><use href="#mk"/></svg></span></span>
+      <h2 id="rsvpTitle">Xác nhận tham dự</h2>
+      <p>Sự có mặt của bạn là niềm vui của chúng tôi</p>
+    </div>
+    <form class="modal-body" id="rsvpForm" novalidate>
+      <label class="field field--box" id="rName">
+        <input id="rsName" type="text" maxlength="80" autocomplete="name" placeholder=" " required>
+        <span class="field-label">Họ và tên *</span>
+        <span class="field-bar"></span>
+        <span class="field-err"></span>
+      </label>
+      <label class="field field--box" id="rPhone">
+        <input id="rsPhone" type="tel" maxlength="15" inputmode="tel" autocomplete="tel" placeholder=" ">
+        <span class="field-label">Số điện thoại</span>
+        <span class="field-bar"></span>
+        <span class="field-err"></span>
+      </label>
+
+      <p class="q-label">Bạn sẽ đến chung vui chứ?</p>
+      <div class="choice-grid">
+        <label class="choice"><input type="radio" name="attend" value="yes" checked><span class="choice-ui"><i>♥</i>Chắc chắn đến</span></label>
+        <label class="choice"><input type="radio" name="attend" value="no"><span class="choice-ui"><i>✉</i>Rất tiếc, không thể</span></label>
+      </div>
+
+      <p class="q-label">Bạn là khách mời của</p>
+      <div class="choice-grid choice-grid--sm">
+        <label class="choice"><input type="radio" name="side" value="groom" checked><span class="choice-ui">Nhà trai</span></label>
+        <label class="choice"><input type="radio" name="side" value="bride"><span class="choice-ui">Nhà gái</span></label>
+      </div>
+
+      <div class="guests-row" id="guestsRow">
+        <p class="q-label">Số người tham dự</p>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Bớt">−</button>
+          <output id="guestCount">1</output>
+          <button type="button" data-step="1" aria-label="Thêm">+</button>
+        </div>
+      </div>
+
+      <label class="field field--box field--area-sm">
+        <textarea id="rsNote" maxlength="300" rows="2" placeholder=" "></textarea>
+        <span class="field-label">Lời nhắn (không bắt buộc)</span>
+        <span class="field-bar"></span>
+      </label>
+
+      <button class="btn-primary btn-block" id="rsSend" type="submit"><span>Gửi xác nhận</span></button>
+      <p class="form-status" id="rsStatus" role="status"></p>
+    </form>
+    <div class="modal-done" id="rsvpDone" hidden>
+      <span class="done-seal"><span class="mk"><svg><use href="#mk"/></svg></span></span>
+      <h3 id="rsDoneTitle">Cảm ơn bạn!</h3>
+      <p id="rsDoneText">Chúng tôi đã nhận được xác nhận của bạn.</p>
+      <button class="btn-ghost btn-ghost--dark" type="button" data-close>Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- GIFT -->
+<div class="modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="modal-x" type="button" data-close aria-label="Đóng"><svg><use href="#ic-close"/></svg></button>
+    <div class="modal-head">
+      <span class="modal-xi"><span class="mk"><svg><use href="#mk"/></svg></span></span>
+      <h2 id="giftTitle">Gửi quà mừng</h2>
+      <p>Cảm ơn tấm lòng của bạn dành cho chúng tôi</p>
+    </div>
+    <div class="modal-body">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="groom">Chú rể</button>
+        <button type="button" role="tab" data-tab="bride">Cô dâu</button>
+      </div>
+      <div class="qr-card">
+        <div class="qr-frame">
+          <svg class="qr-corner qc-tl" aria-hidden="true"><use href="#corner"/></svg>
+          <svg class="qr-corner qc-tr" aria-hidden="true"><use href="#corner"/></svg>
+          <svg class="qr-corner qc-bl" aria-hidden="true"><use href="#corner"/></svg>
+          <svg class="qr-corner qc-br" aria-hidden="true"><use href="#corner"/></svg>
+          <img id="qrImg" alt="Mã QR chuyển khoản" width="220" height="220">
+        </div>
+        <dl class="bank">
+          <div><dt>Ngân hàng</dt><dd id="bkName"></dd></div>
+          <div><dt>Chủ tài khoản</dt><dd id="bkHolder"></dd></div>
+          <div><dt>Số tài khoản</dt><dd><span id="bkAcc"></span><button class="copy" id="bkCopy" type="button"><svg><use href="#ic-copy"/></svg><span>Sao chép</span></button></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh">
+  <button class="lb-x" type="button" data-lb="close" aria-label="Đóng"><svg><use href="#ic-close"/></svg></button>
+  <button class="lb-nav lb-prev" type="button" data-lb="prev" aria-label="Ảnh trước"><svg><use href="#ic-chev"/></svg></button>
+  <figure class="lb-fig">
+    <img id="lbImg" alt="">
+    <figcaption><span id="lbCap"></span><small id="lbCount"></small></figcaption>
+  </figure>
+  <button class="lb-nav lb-next" type="button" data-lb="next" aria-label="Ảnh sau"><svg><use href="#ic-chev"/></svg></button>
+</div>
+
+<script src="assets/js/env.js"></script>
+<script src="assets/js/concepts.js"></script>
+<script src="assets/js/fx.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

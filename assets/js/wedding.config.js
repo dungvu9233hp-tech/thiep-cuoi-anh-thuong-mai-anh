@@ -2,6 +2,18 @@
    THÔNG TIN THIỆP CƯỚI — chỉ cần sửa file này
    ========================================================================== */
 window.WEDDING = {
+  // Mẫu thiệp: 'sen' (Hồ sen) | 'la' (Vườn xanh) | 'phuong' (Song phượng).
+  // Để trống '' khi còn đang chọn: trang chủ hiện màn hình chọn mẫu và thiệp có nút "Đổi mẫu".
+  // Khi đã chốt, điền tên mẫu vào đây: trang chủ mở thẳng thiệp, nút "Đổi mẫu" tự ẩn.
+  concept: '',
+
+  // Tự cuộn khi khách không thao tác
+  autoScroll: {
+    enabled: true,        // false để tắt hẳn
+    idleSeconds: 5,       // rảnh tay bao lâu thì bắt đầu cuộn
+    speed: 0              // px/giây; 0 = tự tính theo chiều cao màn hình (khoảng 30–56)
+  },
+
   groom: {
     short: 'Anh Thương',
     full: 'Lê Dương Anh Thương',
