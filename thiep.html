@@ -20,6 +20,10 @@
       var d = document.documentElement;
       d.dataset.concept = c;
       if (q.get('preview') === '1') d.classList.add('is-preview');
+      ['front', 'flap', 'seal', 'table'].forEach(function (n) {
+        var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image';
+        l.href = 'assets/img/art/env/' + c + '-' + n + '.webp'; document.head.appendChild(l);
+      });
     })();
   </script>
 
@@ -210,13 +214,8 @@
   <section class="band band--event" id="event">
     <div class="paper rv" data-top="tab" data-bottom="ruyi">
       <div class="paper-body on-paper">
-        <h2 class="paper-title paper-title--sm">Tiệc cưới sẽ diễn ra vào lúc</h2>
-        <div class="when-row when-row--strong"><b data-t="event.time"></b><b data-t="event.weekday"></b></div>
-        <div class="date-block">
-          <span class="date-day" data-t="event.day"></span>
-          <span class="date-rest"><span data-t="event.month"></span><span data-t="event.year"></span></span>
-        </div>
-        <p class="lunar">(<span data-t="event.lunar"></span>)</p>
+        <h2 class="paper-title">Tiệc cưới</h2>
+        <p class="event-when"><span data-t="event.weekday"></span>, <span data-t="event.dateDots"></span></p>
 
         <div class="moments">
           <div><small>Đón khách</small><b data-t="event.welcome"></b></div>
@@ -224,7 +223,7 @@
           <div><small>Khai tiệc</small><b data-t="event.banquet"></b></div>
         </div>
 
-        <h3 class="mini-title">Cùng đếm ngược</h3>
+        <h3 class="mini-title">Còn lại</h3>
         <div class="countdown" id="countdown">
           <div class="cd-box"><b class="cd-num" id="cdD">0</b><span class="cd-lbl">Ngày</span></div>
           <div class="cd-box"><b class="cd-num" id="cdH">00</b><span class="cd-lbl">Giờ</span></div>
@@ -255,8 +254,8 @@
     <svg class="deco deco--tr" aria-hidden="true"><use href="#blossom"/></svg>
     <svg class="deco deco--bl" aria-hidden="true"><use href="#blossom"/></svg>
     <header class="sec-head rv">
-      <p class="sec-kicker">Địa điểm</p>
-      <h2 class="sec-title">Tiệc cưới sẽ tổ chức tại</h2>
+      <p class="sec-kicker">Hẹn gặp tại</p>
+      <h2 class="sec-title">Địa điểm</h2>
       <div class="sec-orn"><span class="mk"><svg><use href="#mk"/></svg></span></div>
     </header>
     <div class="venue-name rv">
@@ -264,7 +263,8 @@
       <span data-t="event.venue.address"></span>
     </div>
     <div class="map-frame rv" style="--d:.1s">
-      <iframe id="mapFrame" title="Bản đồ địa điểm tiệc cưới" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe id="mapFrame" title="Bản đồ địa điểm tiệc cưới" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
+      <button class="map-cover" id="mapCover" type="button"><svg aria-hidden="true"><use href="#ic-pin"/></svg><span>Chạm để xem bản đồ</span></button>
     </div>
     <div class="center rv" style="--d:.2s">
       <a class="btn-gold" id="dirLink" target="_blank" rel="noopener"><svg><use href="#ic-pin"/></svg>Chỉ đường</a>
@@ -394,6 +394,10 @@
   <footer class="footer">
     <p class="footer-script">Thank you</p>
     <p class="footer-note" data-t="footerNote"></p>
+    <div class="footer-actions">
+      <button class="btn-primary" type="button" data-open="rsvpModal"><span>Xác nhận tham dự</span></button>
+      <a class="btn-ghost btn-ghost--dark" href="#guestbook">Gửi lời chúc</a>
+    </div>
     <p class="footer-names"><span data-t="groom.short"></span> <span class="mk"><svg><use href="#mk"/></svg></span> <span data-t="bride.short"></span></p>
     <div class="footer-art" id="footerArt" aria-hidden="true"></div>
   </footer>

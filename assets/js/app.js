@@ -83,6 +83,11 @@
   function initIntro() {
     fx.setAmbient('intro');
     const intro = $('#intro');
+    const imgs = $$('#envelope img');
+    Promise.race([
+      Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()))),
+      wait(2500)
+    ]).then(() => intro.classList.add('is-ready'));
     const open = () => openInvitation(intro);
     const env = $('#envelope');
     $('#openBtn').addEventListener('click', open);
@@ -113,6 +118,7 @@
     intro.classList.add('is-leaving');
     setTimeout(() => fx.rain(90), 500);
     setTimeout(() => { intro.remove(); fx.setAmbient('petals'); Toasts.start(); AutoScroll.arm(); }, reduced ? 200 : 1500);
+    setTimeout(() => fx.setAmbient(null), 22000); // cánh hoa rơi một lúc rồi thôi, không chạy mãi
     Music.showButton();
   }
 
@@ -350,7 +356,10 @@
      ======================================================================= */
   function initVenue() {
     const q = encodeURIComponent(EV.venue.mapQuery || `${EV.venue.name}, ${EV.venue.address}`);
-    $('#mapFrame').src = `https://www.google.com/maps?q=${q}&hl=vi&z=16&output=embed`;
+    const frame = $('#mapFrame'), cover = $('#mapCover'), box = frame.parentElement;
+    const src = `https://www.google.com/maps?q=${q}&hl=vi&z=16&output=embed`;
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { frame.src = src; o.disconnect(); } }, { rootMargin: '600px 0px' }).observe(box);
+    cover.addEventListener('click', () => { box.classList.add('is-live'); frame.tabIndex = 0; frame.focus({ preventScroll: true }); });
     $('#dirLink').href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
   }
   function initTimeline() {
@@ -419,8 +428,14 @@
       setPool(list) { pool = list; },
       start() {
         if (timer || reduced) return;
-        setTimeout(() => show(pool[idx++ % Math.max(1, pool.length)]), 2500);
-        timer = setInterval(() => { if (pool.length && !document.hidden) show(pool[idx++ % pool.length]); }, 8000);
+        let shown = 0;
+        const next = () => {
+          if (!pool.length || document.hidden || document.documentElement.classList.contains('modal-open')) return;
+          show(pool[idx++ % pool.length]);
+          if (++shown >= 3) clearInterval(timer); // chỉ 3 lời chúc nổi mỗi lượt xem
+        };
+        setTimeout(next, 9000);
+        timer = setInterval(next, 14000);
       },
       push(w) { show(w); },
       suppress(on) { suppressed = on; if (on) wrap.innerHTML = ''; }
@@ -808,7 +823,9 @@
     const IDLE = (cfg.idleSeconds || 5) * 1000;
     const root = document.documentElement;
     let enabled = !preview && cfg.enabled !== false && store.get(KEY, !reduced);
-    let armed = false, running = false, raf = 0, last = 0, pos = 0, idleT = 0, tipT = 0, tipShown = false;
+    let armed = false, running = false, raf = 0, last = 0, pos = 0, idleT = 0, tipT = 0, tipShown = false, hold = 0;
+    const stops = () => $$('.sec-head, .paper-title, .wish-feature, .gift-envs').map((el) => el.getBoundingClientRect().top + scrollY);
+    let marks = [], passed = new Set();
 
     const speed = () => (cfg.speed || Math.max(30, Math.min(56, innerHeight / 15)));
     const maxY = () => root.scrollHeight - innerHeight;
@@ -824,14 +841,19 @@
       if (!running) return;
       const dt = Math.min(0.05, (t - last) / 1000); last = t;
       if (busy()) { stop(); schedule(); return; }
+      if (hold > 0) { hold -= dt; raf = requestAnimationFrame(frame); return; }
       pos = Math.min(maxY(), pos + speed() * dt);
       window.scrollTo(0, pos);
+      /* dừng ~2 giây khi tiêu đề mỗi phần tới khoảng 1/4 màn hình để khách kịp đọc */
+      const line = pos + innerHeight * .24;
+      marks.forEach((m) => { if (!passed.has(m) && line >= m) { passed.add(m); hold = 2.2; } });
       if (pos >= maxY() - 1) { stop(); return; }
       raf = requestAnimationFrame(frame);
     }
     function start() {
       if (running || !enabled || !armed || busy() || scrollY >= maxY() - 2) return;
-      running = true; pos = scrollY; last = performance.now();
+      running = true; pos = scrollY; last = performance.now(); hold = 0;
+      marks = stops(); passed = new Set(marks.filter((m) => m < pos + innerHeight * .24));
       root.style.scrollBehavior = 'auto';
       paint();
       if (!tipShown) {
