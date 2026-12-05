@@ -76,10 +76,6 @@
 <!-- ===================== INTRO / PHONG BÌ ===================== -->
 <div id="intro" class="intro" aria-label="Thiệp mời">
   <div class="intro-art" id="introArt" aria-hidden="true"></div>
-  <div class="intro-frame" aria-hidden="true">
-    <svg class="if-c if-tl"><use href="#corner"/></svg><svg class="if-c if-tr"><use href="#corner"/></svg>
-    <svg class="if-c if-bl"><use href="#corner"/></svg><svg class="if-c if-br"><use href="#corner"/></svg>
-  </div>
   <div class="intro-inner">
     <p class="intro-kicker">Trân trọng kính mời</p>
     <h1 class="intro-names">
@@ -89,10 +85,9 @@
     </h1>
 
     <div class="env-stage">
-      <div class="env-glow" aria-hidden="true"></div>
-      <p class="env-hint" aria-hidden="true"><span>✦</span> Chạm vào phong thư để mở <span>✦</span></p>
+      <p class="env-hint" aria-hidden="true">Chạm vào dấu sáp để mở thư</p>
       <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Chạm để mở thiệp">
-        <div class="env-back"></div>
+        <img class="env-back" id="envBackImg" alt="">
 
         <div class="env-letter" aria-hidden="true">
           <div class="env-letter-in">
@@ -103,23 +98,21 @@
           </div>
         </div>
 
-        <svg class="env-front" id="envFront" viewBox="0 0 420 280" preserveAspectRatio="none" aria-hidden="true"></svg>
-
-        <div class="env-flap" aria-hidden="true">
-          <svg id="envFlap" viewBox="0 0 420 172" preserveAspectRatio="none"></svg>
+        <div class="env-front">
+          <img id="envFrontImg" alt="">
+          <p class="env-address"><span>Kính gửi</span><strong id="guestName">Quý khách</strong></p>
         </div>
 
-        <span class="env-shine" aria-hidden="true"></span>
-        <button class="env-seal" id="sealBtn" type="button" aria-label="Mở thiệp">
-          <span class="seal-ripple" aria-hidden="true"></span>
-          <span class="seal-ripple seal-ripple--2" aria-hidden="true"></span>
-          <span class="mk"><svg><use href="#mk"/></svg></span>
-        </button>
+        <div class="env-flap" aria-hidden="true">
+          <img class="flap-in" id="envFlapIn" alt="">
+          <img class="flap-out" id="envFlapOut" alt="">
+        </div>
+
+        <button class="env-seal" id="sealBtn" type="button" aria-label="Mở thiệp"><img id="sealImg" alt=""></button>
         <svg class="tap-hand" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-tap"/></svg>
       </div>
     </div>
 
-    <p class="intro-guest">Thân mời<strong id="guestName">Quý khách</strong></p>
     <button class="btn-open" id="openBtn" type="button"><span>Mở thiệp</span></button>
   </div>
   <div class="intro-flash" aria-hidden="true"></div>
