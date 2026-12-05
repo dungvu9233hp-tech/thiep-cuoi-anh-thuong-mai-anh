@@ -13,7 +13,7 @@
   <script>
     /* Đã chốt mẫu (concept trong wedding.config.js) hoặc link có ?c= → mở thẳng thiệp */
     (function () {
-      var q = new URLSearchParams(location.search), W = window.WEDDING || {}, list = ['sen', 'la', 'phuong'];
+      var q = new URLSearchParams(location.search), W = window.WEDDING || {}, list = ['maudon', 'lan', 'moclan', 'tra', 'sen', 'la', 'phuong'];
       if (list.indexOf(W.concept) >= 0 || list.indexOf(q.get('c')) >= 0) location.replace('thiep.html' + location.search);
     })();
   </script>
@@ -21,12 +21,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap&subset=vietnamese">
   <style>
-    /* VOICE  tender, calm: một bàn trải ba tấm thiệp để cô dâu chú rể chọn
-       IDEA   bàn thử mẫu ở tiệm in thiệp: ba bản in thật đặt cạnh nhau trên nền giấy
-       PICTURE chính ba tấm thiệp đang chạy (thu nhỏ trong khung điện thoại)
+    /* VOICE  tender, calm: một bàn trải các tấm thiệp để cô dâu chú rể chọn
+       IDEA   bàn thử mẫu ở tiệm in thiệp: bốn mẫu hoa đặt cạnh nhau, ba mẫu cũ xếp bên dưới
+       PICTURE chính các tấm thiệp đang chạy (thu nhỏ trong khung điện thoại)
        COLOUR nền giấy xanh nhạt #eef0e8, mực xanh rêu #22402f, một chấm vàng kim
        TYPE   Cormorant Garamond cho tiêu đề, Be Vietnam Pro cho chữ
-       LAYOUT laptop: ba cột ngang nhau; dưới 900px: xếp dọc, ảnh xem trước ở giữa */
+       LAYOUT laptop: bốn cột (mẫu cũ ba cột, nhỏ hơn); dưới 1100px: hai cột; dưới 900px: xếp dọc */
     :root { color-scheme: light; --bg: #eef0e8; --ink: #22402f; --soft: #5b6d60; --line: #cfd6c8; --card: #fbfbf7; --gold: #b8924a; }
     * { box-sizing: border-box; min-width: 0; }
     html, body { margin: 0; }
@@ -35,19 +35,24 @@
     :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-    .top { max-width: 1240px; margin: 0 auto; padding: clamp(28px, 5vw, 56px) max(4vw, 16px) 10px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; }
+    .top { max-width: 1320px; margin: 0 auto; padding: clamp(28px, 5vw, 56px) max(4vw, 16px) 10px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; }
     h1 { margin: 0; font: 600 clamp(32px, 5vw, 50px)/1.05 'Cormorant Garamond', Georgia, serif; letter-spacing: -.01em; text-wrap: balance; }
     h1 i { font-weight: 500; color: var(--gold); }
     .top p { margin: 0; max-width: 34em; color: var(--soft); }
 
-    .grid { max-width: 1240px; margin: 0 auto; padding: 22px max(4vw, 16px) 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 30px); }
+    .grid { max-width: 1320px; margin: 0 auto; padding: 22px max(4vw, 16px) 30px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 28px); }
+    .grid--old { max-width: 960px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .group { max-width: 1320px; margin: 18px auto 0; padding: 0 max(4vw, 16px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+    .group--old { max-width: 960px; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
+    .group h2 { margin: 0; font: 600 clamp(24px, 3vw, 30px)/1.1 'Cormorant Garamond', Georgia, serif; }
+    .group p { margin: 0; color: var(--soft); font-size: 14.5px; }
     .card { position: relative; display: flex; flex-direction: column; background: var(--card); border-radius: 22px; padding: 18px 18px 20px; box-shadow: 0 1px 0 var(--line), 0 18px 40px rgba(30, 50, 35, .08); transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 1px 0 var(--line), 0 26px 50px rgba(30, 50, 35, .14); }
     .phone { position: relative; width: 100%; aspect-ratio: 390 / 760; border-radius: 18px; overflow: hidden; background: var(--tint); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
     .phone iframe { position: absolute; left: 0; top: 0; width: 390px; height: 760px; border: 0; transform-origin: 0 0; transform: scale(var(--s, .75)); pointer-events: none; }
     .phone .ph { position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); font-size: 14px; }
     .meta { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-top: 16px; }
-    .meta h2 { margin: 0; font: 600 28px/1.1 'Cormorant Garamond', Georgia, serif; }
+    .meta h3 { margin: 0; font: 600 27px/1.1 'Cormorant Garamond', Georgia, serif; }
     .meta p { margin: 4px 0 0; color: var(--soft); font-size: 14.5px; }
     .sw { display: flex; flex: none; margin-top: 6px; }
     .sw i { width: 22px; height: 22px; border-radius: 50%; margin-left: -6px; box-shadow: 0 0 0 2px var(--card); }
@@ -56,12 +61,14 @@
     .go svg { width: 18px; height: 18px; }
     .card:hover .go { filter: brightness(1.06); }
 
-    .note { max-width: 1240px; margin: 0 auto; padding: 4px max(4vw, 16px) 48px; color: var(--soft); font-size: 14.5px; }
+    .note { max-width: 1320px; margin: 0 auto; padding: 4px max(4vw, 16px) 48px; color: var(--soft); font-size: 14.5px; }
     .note p { margin: 0 0 6px; max-width: 62em; }
     code { font-size: 13.5px; background: #e2e7dc; padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
 
+    @media (max-width: 1100px) { .grid, .grid--old { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; } .group, .group--old { max-width: 760px; } }
     @media (max-width: 900px) {
-      .grid { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+      .grid, .grid--old { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+      .group, .group--old { max-width: 520px; }
       .card { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 0 18px; align-items: center; }
       .meta { flex-direction: column; margin-top: 0; }
       .go { grid-column: 2; margin-top: 12px; }
@@ -78,14 +85,19 @@
 <body>
   <header class="top">
     <h1>Chọn mẫu thiệp cho <i id="couple">Anh Thương &amp; Mai Anh</i></h1>
-    <p>Ba mẫu tông xanh hợp với ảnh cưới chụp giữa cây lá. Mọi hiệu ứng và tính năng giống nhau, chỉ khác phong cách. Bấm vào một mẫu để mở thiệp đầy đủ.</p>
+    <p>Bốn loài hoa trên cùng một bố cục: giấy kem, khung thẻ, bó hoa thắt nơ, phong bì niêm sáp. Hiệu ứng và tính năng giống nhau, chỉ khác hoa và màu. Bấm vào một mẫu để mở thiệp đầy đủ.</p>
   </header>
 
-  <main class="grid" id="grid"></main>
+  <main>
+    <div class="group"><h2>Mẫu hoa</h2><p>Mẫu đơn, lan hồ điệp, mộc lan, hoa trà trắng</p></div>
+    <div class="grid" id="grid"></div>
+    <div class="group group--old"><h2>Mẫu trước</h2><p>Hồ sen, Vườn xanh, Song phượng vẫn giữ để so sánh</p></div>
+    <div class="grid grid--old" id="gridOld"></div>
+  </main>
 
   <section class="note">
     <p>Thiệp tự trượt xuống khi khách không chạm vào màn hình khoảng 5 giây; khách chạm hoặc cuộn là dừng ngay.</p>
-    <p>Khi đã chốt mẫu, đặt <code>concept: 'sen'</code>, <code>'la'</code> hoặc <code>'phuong'</code> trong <code>assets/js/wedding.config.js</code>: link chính sẽ mở thẳng thiệp đó và nút "Đổi mẫu" tự ẩn.</p>
+    <p>Khi đã chốt mẫu, đặt <code>concept</code> là <code>'maudon'</code>, <code>'lan'</code>, <code>'moclan'</code>, <code>'tra'</code> (hoặc mẫu cũ <code>'sen'</code>, <code>'la'</code>, <code>'phuong'</code>) trong <code>assets/js/wedding.config.js</code>: link chính sẽ mở thẳng thiệp đó và nút "Đổi mẫu" tự ẩn.</p>
   </section>
 
   <script>
@@ -96,6 +108,12 @@
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     if (W.groom && W.bride) document.getElementById('couple').textContent = `${W.groom.short} & ${W.bride.short}`;
 
+    const FLOWERS = [
+      { id: 'maudon', name: 'Mẫu đơn', mood: 'Mẫu đơn hồng phấn, lá xẻ thùy, sáp đỏ rượu vang.', tint: '#eee3da', btn: '#8e3b55', ink: '#fdf8f4', sw: ['#8e3b55', '#f2b3bf', '#f8f2ea'] },
+      { id: 'lan', name: 'Lan hồ điệp', mood: 'Cành lan trắng họng tím, lá dày bóng, sáp tím cà.', tint: '#ebe7e5', btn: '#6a2c55', ink: '#fdfbf8', sw: ['#6a2c55', '#e9d2e8', '#f9f7f6'] },
+      { id: 'moclan', name: 'Mộc lan', mood: 'Mộc lan hồng nhạt trên cành nâu trần, giấy kem ấm.', tint: '#eae1d5', btn: '#6b4c42', ink: '#fdf9f4', sw: ['#6b4c42', '#e6b3c0', '#f7f1e8'] },
+      { id: 'tra', name: 'Hoa trà trắng', mood: 'Trà trắng cánh kép, lá xanh bóng, sáp lục bảo.', tint: '#e8e6dd', btn: '#1f4d3c', ink: '#fbfaf5', sw: ['#1f4d3c', '#ffffff', '#b89b5e'] }
+    ];
     const CONCEPTS = [
       { id: 'sen', name: 'Hồ sen', mood: 'Sen hồng màu nước trên giấy kem, phong bì niêm sáp hồng.', tint: '#ece4d2', btn: '#527633', ink: '#fcf9ef', sw: ['#527633', '#f2a3b6', '#f6f1e2'] },
       { id: 'la', name: 'Vườn xanh', mood: 'Bạch đàn, ô liu và hồng ngà, viền vàng kim, sáp vàng.', tint: '#20402f', btn: '#2f5641', ink: '#fdfbf3', sw: ['#2f5641', '#c3a05a', '#fbfbf7'] },
@@ -107,12 +125,14 @@
       if (extra) Object.entries(extra).forEach(([k, v]) => p.set(k, v));
       return `thiep.html?${p}`;
     };
-    document.getElementById('grid').innerHTML = CONCEPTS.map((c) => `
+    const cards = (list) => list.map((c) => `
       <article class="card" style="--tint:${c.tint};--btn:${c.btn};--btnInk:${c.ink}">
         <div class="phone"><span class="ph">Đang tải mẫu…</span><iframe title="Xem trước mẫu ${esc(c.name)}" loading="lazy" tabindex="-1" src="${link(c.id, { preview: '1' })}"></iframe></div>
-        <div class="meta"><div><h2>${esc(c.name)}</h2><p>${esc(c.mood)}</p></div><span class="sw" aria-hidden="true">${c.sw.map((s) => `<i style="background:${s}"></i>`).join('')}</span></div>
+        <div class="meta"><div><h3>${esc(c.name)}</h3><p>${esc(c.mood)}</p></div><span class="sw" aria-hidden="true">${c.sw.map((s) => `<i style="background:${s}"></i>`).join('')}</span></div>
         <a class="go" href="${link(c.id)}">Mở thiệp ${esc(c.name)}</a>
       </article>`).join('');
+    document.getElementById('grid').innerHTML = cards(FLOWERS);
+    document.getElementById('gridOld').innerHTML = cards(CONCEPTS);
 
     const fit = (ph) => { const f = ph.querySelector('iframe'); f.style.setProperty('--s', ph.clientWidth / 390); };
     const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));

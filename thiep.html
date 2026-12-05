@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" data-concept="sen">
+<html lang="vi" data-concept="sen" data-layout="sen">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,11 +14,12 @@
   <script src="assets/js/wedding.config.js"></script>
   <script>
     (function () {
-      var q = new URLSearchParams(location.search), list = ['sen', 'la', 'phuong'];
+      var q = new URLSearchParams(location.search), list = ['maudon', 'lan', 'moclan', 'tra', 'sen', 'la', 'phuong'];
       var c = (q.get('c') || '').toLowerCase();
       if (list.indexOf(c) < 0) c = list.indexOf((window.WEDDING || {}).concept) >= 0 ? window.WEDDING.concept : 'sen';
       var d = document.documentElement;
       d.dataset.concept = c;
+      d.dataset.layout = ['la', 'phuong'].indexOf(c) >= 0 ? c : 'sen';
       if (q.get('preview') === '1') d.classList.add('is-preview');
       ['front', 'flap', 'seal', 'table'].forEach(function (n) {
         var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image';

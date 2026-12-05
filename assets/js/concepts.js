@@ -1,5 +1,5 @@
 /* =========================================================================
-   Ba concept thiệp: Hồ sen · Vườn xanh · Song phượng
+   Các concept thiệp: Mẫu đơn · Lan hồ điệp · Mộc lan · Hoa trà trắng (bố cục sen) và Hồ sen · Vườn xanh · Song phượng
    Hình minh hoạ là ảnh WebP dựng sẵn từ tools/art/ (màu nước, giấy cắt, giấy thật).
    File này chọn bộ ảnh theo concept (<html data-concept>) và gắn vào trang.
    ========================================================================= */
@@ -20,10 +20,29 @@
         d += `M${c - 11} 50H${c - 5}V58H${c - 11}ZM${c + 5} 50H${c + 11}V58H${c + 5}Z M${c - 3} 20H${c + 3}V26H${c - 3}Z M${c - 18} 70H${c + 18}V104H${c - 18}ZM${c - 12} 76V98H${c + 12}V76Z`;
       });
       return `<path fill-rule="evenodd" d="${d}" transform="translate(4 0) scale(.92)"/>`;
-    })()
+    })(),
+    maudon: '<path fill-rule="evenodd" d="M91 50Q97 67.1 81.4 76.4Q75 93.3 57.1 90.4Q41.3 99.3 29.5 85.5Q11.7 82.2 11.5 64Q0 50 11.5 36Q11.7 17.8 29.5 14.5Q41.3 0.7 57.1 9.6Q75 6.7 81.4 23.6Q97 32.9 91 50ZM79.2 60.5Q77.6 73 65.6 76.8Q56.4 85.4 44.7 80.5Q32.1 81.2 26.3 70Q16.3 62.4 19 50.1Q16.2 37.8 26.2 30.2Q31.9 18.9 44.5 19.5Q56.1 14.6 65.4 23.1Q77.5 26.8 79.1 39.3Q86 49.9 79.2 60.5Z"/><path fill-rule="evenodd" d="M76.5 55.1Q76.9 69.9 62.6 73.9Q51.2 83.5 39.2 74.7Q24.6 71.8 23.9 56.9Q17.1 43.7 28.3 33.9Q34.4 20.4 49 23Q63.4 19.3 70.5 32.4Q82.4 41.4 76.5 55.1ZM64.6 60.6Q60.1 68.7 50.8 68Q41.7 69.5 36.4 61.8Q29.5 55.7 32.3 46.8Q32.8 37.5 41.5 34.1Q49 28.8 57.1 33.4Q66 36 67.4 45.2Q70.9 53.8 64.6 60.6Z"/><path d="M62.4 54Q60.3 64.2 50 63Q39.7 64.2 37.6 54Q33.3 44.6 42.4 39.5Q50 32.5 57.6 39.5Q66.7 44.6 62.4 54Z"/>',
+    lan: '<path d="M50 9C58 13 60 27 54 39H46C40 27 42 13 50 9Z"/><path d="M45 44C36 30 16 28 9 40C5 53 22 60 43 52Z"/><path d="M55 44C64 30 84 28 91 40C95 53 78 60 57 52Z"/><path d="M45 57C37 65 30 77 28 88C38 83 46 72 48 61Z"/><path d="M55 57C63 65 70 77 72 88C62 83 54 72 52 61Z"/><path d="M50 54C58 55 61 64 57 72C54 79 46 79 43 72C39 64 42 55 50 54Z"/><circle cx="50" cy="46" r="3.2"/>',
+    moclan: '<path d="M50 10C60 20 62 44 56 62H44C38 44 40 20 50 10Z"/><path d="M41 62C29 56 23 38 27 22C35 30 41 44 44 58Z"/><path d="M59 62C71 56 77 38 73 22C65 30 59 44 56 58Z"/><path d="M40 67C27 68 16 60 11 49C22 49 33 55 41 63Z"/><path d="M60 67C73 68 84 60 89 49C78 49 67 55 59 63Z"/><path d="M44 66H56L54 72H46Z"/><path d="M48 73C48 82 44 90 37 97L40 99C48 91 52 83 52 73Z"/><ellipse cx="62" cy="88" rx="3.6" ry="7" transform="rotate(38 62 88)"/>',
+    tra: '<path d="M50 37C40 35 32 24 35 13C39 6 46 7 50 10C54 7 61 6 65 13C68 24 60 35 50 37Z" transform="rotate(0 50 50)"/><path d="M50 37C40 35 32 24 35 13C39 6 46 7 50 10C54 7 61 6 65 13C68 24 60 35 50 37Z" transform="rotate(72 50 50)"/><path d="M50 37C40 35 32 24 35 13C39 6 46 7 50 10C54 7 61 6 65 13C68 24 60 35 50 37Z" transform="rotate(144 50 50)"/><path d="M50 37C40 35 32 24 35 13C39 6 46 7 50 10C54 7 61 6 65 13C68 24 60 35 50 37Z" transform="rotate(216 50 50)"/><path d="M50 37C40 35 32 24 35 13C39 6 46 7 50 10C54 7 61 6 65 13C68 24 60 35 50 37Z" transform="rotate(288 50 50)"/><circle cx="50" cy="50" r="7"/><circle cx="60.5" cy="50.0" r="1.6"/><circle cx="57.4" cy="57.4" r="1.6"/><circle cx="50.0" cy="60.5" r="1.6"/><circle cx="42.6" cy="57.4" r="1.6"/><circle cx="39.5" cy="50.0" r="1.6"/><circle cx="42.6" cy="42.6" r="1.6"/><circle cx="50.0" cy="39.5" r="1.6"/><circle cx="57.4" cy="42.6" r="1.6"/>'
   };
 
+  /* bốn mẫu hoa dùng chung bố cục "sen": cụm hoa góc, bó hoa thắt nơ, cành chân trang */
+  const flower = (d, name, theme, [bw, bh], fx, seals) => ({
+    name, theme, kicker: 'Trân trọng báo tin', frame: 'tab', caps: { top: 'tab', bottom: 'tab' },
+    deco: [`${d}/bloom.webp`, bw, bh],
+    intro: img(`${d}/spread.webp`, 'ia ia-tl') + img(`${d}/sprig.webp`, 'ia ia-tr') + img(`${d}/bloom.webp`, 'ia ia-br'),
+    hero: { head: img(`${d}/corner.webp`, 'sen-tr'), frame: img(`${d}/bouquet.webp`, `sen-bq sen-bq--${d}`) },
+    footer: img(`${d}/footer.webp`, 'ft'),
+    fx: Object.assign({ gold: ['#f3d98b', '#e9c46a', '#fff1c9'], glyph: null }, fx),
+    seals
+  });
+
   const CONCEPTS = {
+    maudon: flower('maudon', 'Mẫu đơn', '#eee3da', [390, 217], { petal: ['#f6c9d0', '#f2b3bf', '#fbe0e4', '#e99aab', '#fff0f2'], confetti: ['#e49aac', '#c9647f', '#f8d6dc', '#9cb48a'], leaf: ['#7d9a6a', '#6a8a5c', '#a8bf96'], heart: ['#c45a75', '#e49aac', '#8e3b55', '#7d9a6a'] }, ['#8e3b55', '#a8455f', '#7d9a6a', '#b0657a', '#5e7a4c', '#c27b8e', '#6b2e44']),
+    lan: flower('lan', 'Lan hồ điệp', '#ebe7e5', [481, 329], { petal: ['#f3e6f2', '#e9d2e8', '#fff7fb', '#d9b6d6', '#ffffff'], confetti: ['#b07aa8', '#6a2c55', '#efe0ee', '#9cb48a'], leaf: ['#6f8f5a', '#8aa877', '#5d7d4c'], heart: ['#6a2c55', '#b07aa8', '#d39cc8', '#6f8f5a'] }, ['#6a2c55', '#8a4a76', '#5d7d4c', '#a66a98', '#4c2340', '#7a8f5a', '#93577f']),
+    moclan: flower('moclan', 'Mộc lan', '#eae1d5', [544, 323], { petal: ['#fbf3f2', '#f4dfe3', '#ecc6cf', '#ffffff', '#e6b3c0'], confetti: ['#d9a2b4', '#9a5c76', '#f3e3e6', '#a8957f'], leaf: ['#8a7a68', '#a8957f', '#6b5c4c'], heart: ['#9a5c76', '#d9a2b4', '#6b4c42', '#c48aa0'] }, ['#6b4c42', '#9a5c76', '#86705e', '#b07a8e', '#5a3f36', '#a8957f', '#7d5466']),
+    tra: flower('tra', 'Hoa trà trắng', '#e8e6dd', [508, 269], { petal: ['#ffffff', '#f8f7f1', '#efeee6', '#fffdf6'], confetti: ['#1f4d3c', '#3d7a5f', '#e9e6dc', '#c9a560'], leaf: ['#2e6a4f', '#3d7a5f', '#1f4d3c', '#5d8f74'], heart: ['#1f4d3c', '#3d7a5f', '#c9a560', '#5d8f74'] }, ['#1f4d3c', '#2e6a4f', '#a88a4a', '#3d7a5f', '#16382b', '#5d8f74', '#8a6f3a']),
     sen: {
       name: 'Hồ sen', theme: '#ece4d2', kicker: 'Trân trọng báo tin', frame: 'tab', caps: { top: 'tab', bottom: 'tab' },
       deco: ['sen/bloom.webp', 416, 294],

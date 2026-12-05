@@ -30,7 +30,7 @@ def main():
             pg.add_script_tag(content=s)
         arts = pg.evaluate('window.ART.map(a => ({dir: a.dir, name: a.name, w: a.w, h: a.h, q: a.q || 0, trim: !!a.trim}))')
         for i, a in enumerate(arts):
-            if only and a['name'] not in only:
+            if only and a['name'] not in only and f"{a['dir']}/{a['name']}" not in only and a['dir'] not in only:
                 continue
             pg.set_viewport_size({'width': a['w'], 'height': a['h']})
             pg.evaluate(f'document.body.innerHTML = window.ART[{i}].svg')

@@ -57,6 +57,7 @@ window.A = (function () {
   }
 
   function add(dir, name, w, h, defs, body, o = {}) {
+    if (o.pad) { const p = o.pad; o = { ...o, vb: `${-p} ${-p} ${w + 2 * p} ${h + 2 * p}` }; w += 2 * p; h += 2 * p; }
     window.ART.push({ dir, name, w, h, svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${o.vb || `0 0 ${w} ${h}`}"><defs>${defs}</defs>${body}</svg>`, q: o.q, trim: o.trim });
   }
   return { f, rnd, pts, wc, ink, blur, paper, emboss, add };

@@ -1,5 +1,6 @@
 /* =========================================================================
-   BA CONCEPT — màu, font và bố cục riêng
+   CÁC CONCEPT — màu, font và bố cục riêng
+   Bốn mẫu hoa (maudon, lan, moclan, tra) dùng chung bố cục "sen" (data-layout="sen").
    sen    : Hồ sen — giấy kem, xanh rêu, sen hồng màu nước
    la     : Vườn xanh — trắng ngà, lá xanh xám, viền vàng kim
    phuong : Song phượng — giấy hồng đào, xanh rêu đậm, chữ Hỷ khối, phượng cắt giấy
@@ -56,31 +57,229 @@
   --f-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
   --f-body: 'Lora', Georgia, serif;
 }
-[data-concept="sen"] .ia-tl { width: clamp(190px, 48vw, 380px); top: -13%; left: -16%; }
-[data-concept="sen"] .ia-tr { width: clamp(64px, 15vw, 120px); top: 4%; right: 6%; transform: rotate(22deg); }
-[data-concept="sen"] .ia-br { width: clamp(210px, 54vw, 420px); bottom: -2%; right: -12%; }
-[data-concept="sen"] .ia-bl { width: clamp(120px, 30vw, 230px); bottom: -9%; left: -10%; transform: scaleX(-1) rotate(-10deg); }
+[data-layout="sen"] .ia-tl { width: clamp(190px, 48vw, 380px); top: -13%; left: -16%; }
+[data-layout="sen"] .ia-tr { width: clamp(64px, 15vw, 120px); top: 4%; right: 6%; transform: rotate(22deg); }
+[data-layout="sen"] .ia-br { width: clamp(210px, 54vw, 420px); bottom: -2%; right: -12%; }
+[data-layout="sen"] .ia-bl { width: clamp(120px, 30vw, 230px); bottom: -9%; left: -10%; transform: scaleX(-1) rotate(-10deg); }
+[data-layout="sen"]:not([data-concept="sen"]) .ia-tl { width: clamp(190px, 50vw, 400px); top: -5%; left: -9%; }
 
 /* hero: tên lệch hai bên, khung ảnh cổng tam quan, bó sen thắt nơ */
-[data-concept="sen"] .hero-paper { padding: 46px 0 96px; }
-[data-concept="sen"] .hero-head { padding: 6px 10% 4px; min-height: 150px; text-align: left; }
-[data-concept="sen"] .couple-names { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; padding: 0; gap: 0; text-align: left; }
-[data-concept="sen"] .cn small { display: none; }
-[data-concept="sen"] .cn b { font-family: var(--f-display); font-style: italic; font-weight: 600; font-size: clamp(25px, 6.6vw, 38px); letter-spacing: .03em; color: var(--acc); }
-[data-concept="sen"] .cn--groom { grid-area: 1 / 1 / 2 / 3; padding-left: 4%; }
-[data-concept="sen"] .cn--bride { grid-area: 2 / 1 / 3 / 3; justify-self: end; margin: 26px 8% 0 0; }
-[data-concept="sen"] .cn-mid { position: absolute; left: 6%; top: -34px; }
-[data-concept="sen"] .cn-xi { display: none; }
-[data-concept="sen"] .cn-amp { display: block; font-family: var(--f-script); font-style: normal; font-size: clamp(130px, 34vw, 200px); line-height: 1; color: color-mix(in srgb, var(--acc) 13%, transparent); }
-[data-concept="sen"] .sen-tr { position: absolute; right: -9%; top: -74px; width: 42%; height: auto; }
-[data-concept="sen"] .hero-frame { width: 78%; margin-top: 22px; }
-[data-concept="sen"] .hero-frame-line path { stroke-width: 2.4; }
-[data-concept="sen"] .sen-bq { position: absolute; left: -20%; bottom: -16%; width: 64%; height: auto; filter: drop-shadow(0 8px 10px rgba(60, 70, 30, .16)); }
+[data-layout="sen"] .hero-paper { padding: 46px 0 96px; }
+[data-layout="sen"] .hero-head { padding: 6px 10% 4px; min-height: 150px; text-align: left; }
+[data-layout="sen"] .couple-names { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; padding: 0; gap: 0; text-align: left; }
+[data-layout="sen"] .cn small { display: none; }
+[data-layout="sen"] .cn b { font-family: var(--f-display); font-style: italic; font-weight: 600; font-size: clamp(25px, 6.6vw, 38px); letter-spacing: .03em; color: var(--acc); }
+[data-layout="sen"] .cn--groom { grid-area: 1 / 1 / 2 / 3; padding-left: 4%; }
+[data-layout="sen"] .cn--bride { grid-area: 2 / 1 / 3 / 3; justify-self: end; margin: 26px 8% 0 0; }
+[data-layout="sen"] .cn-mid { position: absolute; left: 6%; top: -34px; }
+[data-layout="sen"] .cn-xi { display: none; }
+[data-layout="sen"] .cn-amp { display: block; font-family: var(--f-script); font-style: normal; font-size: clamp(130px, 34vw, 200px); line-height: 1; color: color-mix(in srgb, var(--acc) 13%, transparent); }
+[data-layout="sen"] .sen-tr { position: absolute; right: -9%; top: -74px; width: 42%; height: auto; }
+[data-layout="sen"]:not([data-concept="sen"]) .sen-tr { top: -26px; right: -7%; width: 40%; }
+[data-layout="sen"] .hero-frame { width: 78%; margin-top: 22px; }
+[data-layout="sen"] .hero-frame-line path { stroke-width: 2.4; }
+[data-layout="sen"] .sen-bq { position: absolute; left: -20%; bottom: -16%; width: 64%; height: auto; filter: drop-shadow(0 8px 10px rgba(60, 70, 30, .16)); }
 
 /* tiêu đề khung viền như mẫu */
-[data-concept="sen"] .sec-title { display: inline-block; padding: 10px 26px; border: 2px solid var(--acc); border-radius: 16px; outline: 1px solid color-mix(in srgb, var(--acc) 35%, transparent); outline-offset: 4px; }
-[data-concept="sen"] .sec-orn { display: none; }
-[data-concept="sen"] .footer-art { height: clamp(190px, 50vw, 300px); }
+[data-layout="sen"] .sec-title { display: inline-block; padding: 10px 26px; border: 2px solid var(--acc); border-radius: 16px; outline: 1px solid color-mix(in srgb, var(--acc) 35%, transparent); outline-offset: 4px; }
+[data-layout="sen"] .sec-orn { display: none; }
+[data-layout="sen"] .footer-art { height: clamp(190px, 50vw, 300px); }
+
+/* ============================== MẪU ĐƠN — giấy ngà, hồng phấn, đỏ rượu vang ============================== */
+[data-concept="maudon"] {
+  --bg: #ebe2d9;
+  --col:
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(214, 160, 172, .16), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 60%, rgba(170, 190, 150, .12), transparent 70%),
+    #f8f2ea;
+  --band-ink: #7a3349;
+  --band-soft: #8e6a72;
+  --kicker: #b8657c;
+  --orn: #c3909b;
+  --orn-2: #9c6474;
+  --card: #fcf8f2;
+  --card-2: #f1e6dc;
+  --card-hi: #fffdfa;
+  --card-edge: #9c6474;
+  --paper-fill: #fbf6ef;
+  --ink: #4a2e36;
+  --ink-soft: #7a6268;
+  --acc: #8e3b55;
+  --acc-2: #a8566f;
+  --acc-ink: #fdfbf6;
+  --shade: #2e161e;
+  --deco-op: .34;
+  --heart: #c45a75;
+  --letter-ring: #efe2d9;
+  --intro-bg: radial-gradient(ellipse 80% 60% at 50% 45%, #fdf8f1 0%, #f3e9df 55%, #e8dcd2 100%);
+  --intro-ink: #7a3349;
+  --intro-soft: #8e6a72;
+  --intro-accent: #b8657c;
+  --intro-line: #c3909b;
+  --glow: rgba(248, 200, 210, .6);
+  --flash: #fff6f4;
+  --env-ink: #8e3b55;
+  --seal-bg: radial-gradient(circle at 32% 28%, #ffe3ea 0%, #e9a3b4 30%, #c4667f 65%, #8e3b55 100%);
+  --seal-ink: #fffaf6;
+  --seal-rim-1: #c4738a;
+  --seal-rim-2: #a8566f;
+  --btn-open-bg: linear-gradient(180deg, #a8566f, #8e3b55);
+  --btn-open-ink: #fdfbf6;
+  --btn2-bg: linear-gradient(180deg, #a8566f, #8e3b55);
+  --btn2-ink: #fdfbf6;
+  --nav-ink: #8e3b55;
+  --lb-bg: rgba(36, 16, 22, .94);
+  --f-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --f-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --f-body: 'Lora', Georgia, serif;
+}
+
+/* ============================== LAN HỒ ĐIỆP — giấy trắng, tím cà, xanh lá non ============================== */
+[data-concept="lan"] {
+  --bg: #e8e5e6;
+  --col:
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(200, 170, 205, .16), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 60%, rgba(170, 195, 160, .1), transparent 70%),
+    #f9f7f6;
+  --band-ink: #5a2448;
+  --band-soft: #7d6478;
+  --kicker: #a66a98;
+  --orn: #a58aa8;
+  --orn-2: #7d5f80;
+  --card: #fdfbfb;
+  --card-2: #efe9ec;
+  --card-hi: #ffffff;
+  --card-edge: #7d5f80;
+  --paper-fill: #fbf9f8;
+  --ink: #3e2a3a;
+  --ink-soft: #6e5c6b;
+  --acc: #6a2c55;
+  --acc-2: #87497a;
+  --acc-ink: #fdfbf6;
+  --shade: #24121f;
+  --deco-op: .34;
+  --heart: #a66a98;
+  --letter-ring: #ede6ea;
+  --intro-bg: radial-gradient(ellipse 80% 60% at 50% 45%, #fdfbfa 0%, #f2edef 55%, #e6e0e3 100%);
+  --intro-ink: #5a2448;
+  --intro-soft: #7d6478;
+  --intro-accent: #a66a98;
+  --intro-line: #a58aa8;
+  --glow: rgba(225, 200, 230, .6);
+  --flash: #fbf6fb;
+  --env-ink: #6a2c55;
+  --seal-bg: radial-gradient(circle at 32% 28%, #f3dcef 0%, #c993bf 30%, #8a4a76 65%, #5a2448 100%);
+  --seal-ink: #fffaf6;
+  --seal-rim-1: #9a5c8c;
+  --seal-rim-2: #7a3d68;
+  --btn-open-bg: linear-gradient(180deg, #87497a, #6a2c55);
+  --btn-open-ink: #fdfbf6;
+  --btn2-bg: linear-gradient(180deg, #87497a, #6a2c55);
+  --btn2-ink: #fdfbf6;
+  --nav-ink: #6a2c55;
+  --lb-bg: rgba(30, 14, 26, .94);
+  --f-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --f-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --f-body: 'Lora', Georgia, serif;
+}
+
+/* ============================== MỘC LAN — giấy kem ấm, nâu mocha, hồng tím nhạt ============================== */
+[data-concept="moclan"] {
+  --bg: #e8e0d5;
+  --col:
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(214, 170, 186, .14), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 60%, rgba(190, 170, 150, .12), transparent 70%),
+    #f7f1e8;
+  --band-ink: #5a3f36;
+  --band-soft: #7d6a60;
+  --kicker: #9a5c76;
+  --orn: #b39a8c;
+  --orn-2: #8a6f62;
+  --card: #fcf8f2;
+  --card-2: #efe6da;
+  --card-hi: #fffdf9;
+  --card-edge: #8a6f62;
+  --paper-fill: #faf5ed;
+  --ink: #3f302b;
+  --ink-soft: #6f625b;
+  --acc: #6b4c42;
+  --acc-2: #86665a;
+  --acc-ink: #fdfbf6;
+  --shade: #2a1c17;
+  --deco-op: .34;
+  --heart: #c48aa0;
+  --letter-ring: #eee5da;
+  --intro-bg: radial-gradient(ellipse 80% 60% at 50% 45%, #fbf6ee 0%, #f1e8dc 55%, #e5dacb 100%);
+  --intro-ink: #5a3f36;
+  --intro-soft: #7d6a60;
+  --intro-accent: #b07a8e;
+  --intro-line: #b39a8c;
+  --glow: rgba(240, 205, 215, .55);
+  --flash: #fff8f4;
+  --env-ink: #6b4c42;
+  --seal-bg: radial-gradient(circle at 32% 28%, #f6dfe7 0%, #d6a2b4 30%, #ad6f88 65%, #7d4a60 100%);
+  --seal-ink: #fffaf6;
+  --seal-rim-1: #b07a8e;
+  --seal-rim-2: #9a5c76;
+  --btn-open-bg: linear-gradient(180deg, #86665a, #6b4c42);
+  --btn-open-ink: #fdfbf6;
+  --btn2-bg: linear-gradient(180deg, #86665a, #6b4c42);
+  --btn2-ink: #fdfbf6;
+  --nav-ink: #6b4c42;
+  --lb-bg: rgba(30, 20, 16, .94);
+  --f-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --f-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --f-body: 'Lora', Georgia, serif;
+}
+
+/* ============================== HOA TRÀ TRẮNG — giấy trắng, xanh lục bảo, vàng kim ============================== */
+[data-concept="tra"] {
+  --bg: #e5e5dc;
+  --col:
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(150, 190, 165, .14), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 60%, rgba(215, 195, 140, .1), transparent 70%),
+    #f8f7f2;
+  --band-ink: #1f4d3c;
+  --band-soft: #5d7a6a;
+  --kicker: #a88a4a;
+  --orn: #b89b5e;
+  --orn-2: #8a7140;
+  --card: #fdfcf8;
+  --card-2: #eeede4;
+  --card-hi: #ffffff;
+  --card-edge: #2e6a4f;
+  --paper-fill: #fbfaf6;
+  --ink: #22342c;
+  --ink-soft: #5a6b62;
+  --acc: #1f4d3c;
+  --acc-2: #2e6a4f;
+  --acc-ink: #fdfbf6;
+  --shade: #0f2219;
+  --deco-op: .34;
+  --heart: #3d7a5f;
+  --letter-ring: #ecebe2;
+  --intro-bg: radial-gradient(ellipse 80% 60% at 50% 45%, #fdfcf8 0%, #f1f0e8 55%, #e4e4da 100%);
+  --intro-ink: #1f4d3c;
+  --intro-soft: #5d7a6a;
+  --intro-accent: #a88a4a;
+  --intro-line: #b89b5e;
+  --glow: rgba(240, 225, 180, .5);
+  --flash: #fbfaf3;
+  --env-ink: #1f4d3c;
+  --seal-bg: radial-gradient(circle at 32% 28%, #d9eadf 0%, #6fa287 30%, #2e6a4f 65%, #163d2e 100%);
+  --seal-ink: #fffaf6;
+  --seal-rim-1: #3d7a5f;
+  --seal-rim-2: #1f4d3c;
+  --btn-open-bg: linear-gradient(180deg, #2e6a4f, #1f4d3c);
+  --btn-open-ink: #fdfbf6;
+  --btn2-bg: linear-gradient(180deg, #2e6a4f, #1f4d3c);
+  --btn2-ink: #fdfbf6;
+  --nav-ink: #1f4d3c;
+  --lb-bg: rgba(10, 22, 16, .94);
+  --f-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --f-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --f-body: 'Lora', Georgia, serif;
+}
 
 /* ============================== VƯỜN XANH ============================== */
 [data-concept="la"] {
