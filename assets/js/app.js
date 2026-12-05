@@ -368,8 +368,6 @@
   /* =======================================================================
      TIỆN ÍCH LỜI CHÚC
      ======================================================================= */
-  const SEALS = CONCEPT.seals || ['#557a36', '#6f8f4e', '#c25f7c', '#4d7a5a'];
-  const sealColor = (s) => { let h = 0; for (const ch of s) h = (h * 31 + ch.codePointAt(0)) >>> 0; return SEALS[h % SEALS.length]; };
   const initials = (name) => {
     const w = name.trim().split(/\s+/).filter(Boolean);
     if (!w.length) return '♥';
@@ -387,9 +385,10 @@
     return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
   }
   const fullTime = (iso) => new Date(iso).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+  /* chữ lồng tên trong vòng viền mảnh như in nhũ */
   function sealEl(name) {
     const s = document.createElement('span');
-    s.className = 'wish-seal'; s.style.setProperty('--seal', sealColor(name)); s.textContent = initials(name);
+    s.className = 'wish-mono'; s.textContent = initials(name);
     s.setAttribute('aria-hidden', 'true');
     return s;
   }
@@ -527,8 +526,50 @@
     function sync() {
       empty.hidden = list.children.length > 0;
       more.hidden = offset >= total;
+      $('#wishListTitle').hidden = !list.children.length;
       Toasts.setPool(all);
+      Feature.update(all);
     }
+
+    /* ---------- Lời chúc nổi bật: tự chuyển, có nút trước/sau ---------- */
+    const Feature = (() => {
+      const box = $('#wishFeature'), body = $('#wfBody');
+      let items = [], i = 0, timer = 0, hover = false, visible = false;
+      function paint(dir) {
+        const w = items[i]; if (!w) return;
+        const apply = () => {
+          $('#wfText').textContent = w.message;
+          $('#wfName').textContent = w.name;
+          $('#wfTime').textContent = relTime(w.created_at); $('#wfTime').dateTime = w.created_at;
+          $('#wfMono').textContent = initials(w.name);
+          $('#wfCount').textContent = `${pad(i + 1)} / ${pad(items.length)}`;
+          body.classList.remove('out', 'out-r');
+        };
+        if (!dir || reduced) { apply(); return; }
+        body.classList.add('out'); if (dir < 0) body.classList.add('out-r');
+        setTimeout(apply, 320);
+      }
+      function go(d) { if (items.length < 2) return; i = (i + d + items.length) % items.length; paint(d); }
+      function loop() { clearInterval(timer); timer = setInterval(() => { if (visible && !hover && !document.hidden) go(1); }, 7000); }
+      $('#wfPrev').addEventListener('click', () => { go(-1); loop(); });
+      $('#wfNext').addEventListener('click', () => { go(1); loop(); });
+      box.addEventListener('pointerenter', () => { hover = true; });
+      box.addEventListener('pointerleave', () => { hover = false; });
+      let sx = 0;
+      box.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) { go(dx < 0 ? 1 : -1); loop(); } });
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .4 }).observe(box);
+      return {
+        update(list) {
+          const first = !items.length;
+          items = list.slice(0, 30);
+          box.hidden = !items.length;
+          $('.wf-nav', box).hidden = items.length < 2;
+          if (first) { i = 0; paint(0); loop(); } else $('#wfCount').textContent = `${pad(i + 1)} / ${pad(items.length)}`;
+        },
+        showNewest() { i = 0; paint(1); box.classList.remove('is-new'); void box.offsetWidth; box.classList.add('is-new'); loop(); }
+      };
+    })();
     async function loadMore() {
       more.classList.add('is-loading'); more.textContent = 'Đang tải…';
       try {
@@ -555,6 +596,7 @@
       list.prepend(renderWish(w, highlight));
       setTotal(total + 1);
       sync();
+      if (highlight) Feature.showNewest();
       return true;
     }
     more.addEventListener('click', loadMore);

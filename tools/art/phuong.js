@@ -13,62 +13,158 @@
 <filter id="cut" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="1.6" dy="2.6" stdDeviation="1.8" flood-color="#1a2a1e" flood-opacity=".32"/></filter>
 <filter id="cut2" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="1" dy="1.8" stdDeviation="1.2" flood-color="#1a2a1e" flood-opacity=".28"/></filter>`;
 
+  /* ---------------------------------------------------------------------
+     PHƯỢNG HOÀNG (fenghuang) bay, nhìn nghiêng, quay sang phải:
+     đầu chim trĩ nhỏ, mỏ quặp, mắt dài, mào 3 chùm cuộn; cổ dài chữ S có vảy;
+     thân thon; cánh giương cao 3 lớp (lông bao vảy cá, lông thứ, lông chính dài cuộn đầu);
+     đuôi: 2 lông mắt công + tua xoắn cuộn (phượng mái) và lông phủ đuôi hình lửa.
+     Mọi phần là dải thuôn dựng trên đường cong Catmull-Rom, có đường cắt giấy màu kem.
+     --------------------------------------------------------------------- */
+  function cr(P, n = 10) {
+    const out = [];
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || P[i + 1];
+      for (let k = 0; k < n; k++) {
+        const t = k / n, t2 = t * t, t3 = t2 * t;
+        out.push([0, 1].map((c) => .5 * ((2 * p1[c]) + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3)));
+      }
+    }
+    out.push(P[P.length - 1]);
+    return out;
+  }
+  /* dải thuôn theo đường cong; wf(t) = nửa bề rộng */
+  function ribbon(P, wf, n = 10) {
+    const S = cr(P, n), L = [0];
+    for (let i = 1; i < S.length; i++) L.push(L[i - 1] + Math.hypot(S[i][0] - S[i - 1][0], S[i][1] - S[i - 1][1]));
+    const tot = L[L.length - 1] || 1, sm = [];
+    S.forEach((p, i) => {
+      const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+      sm.push({ x: p[0], y: p[1], nx: -dy / l, ny: dx / l, t: L[i] / tot, w: wf(L[i] / tot) });
+    });
+    const left = sm.map((s) => [s.x + s.nx * s.w, s.y + s.ny * s.w]), right = sm.map((s) => [s.x - s.nx * s.w, s.y - s.ny * s.w]).reverse();
+    return { d: `M${left.concat(right).map((q) => `${f(q[0])} ${f(q[1])}`).join('L')}Z`, sm };
+  }
+  const poly = (pts) => 'M' + pts.map((q) => `${f(q[0])} ${f(q[1])}`).join('L');
+  const smooth = (t) => t * t * (3 - 2 * t);
+
+  /* lông vũ: gốc (x,y), hướng a (độ), dài L, rộng W, cong bend (rad), cuộn đầu curl */
+  function feather(x, y, a, L, W, bend, curl, o = {}) {
+    const r = (a * Math.PI) / 180, P = [[x, y]];
+    for (let k = 1; k <= 4; k++) { const t = k / 4, ang = r + bend * t * t; P.push([x + Math.cos(ang) * L * t, y + Math.sin(ang) * L * t]); }
+    if (curl) {
+      const e = P[4], ang = r + bend, s = curl > 0 ? 1 : -1, c = Math.abs(curl);
+      P.push([e[0] + Math.cos(ang + s * 1.2) * L * .09 * c, e[1] + Math.sin(ang + s * 1.2) * L * .09 * c]);
+      P.push([e[0] + Math.cos(ang + s * 2.4) * L * .08 * c, e[1] + Math.sin(ang + s * 2.4) * L * .08 * c]);
+    }
+    const tipEnd = curl ? .8 : .86;
+    const wf = (t) => W * (.32 + .68 * Math.sin(Math.PI * Math.min(1, t * .62 + .1))) * (t > tipEnd ? Math.max(.08, 1 - smooth((t - tipEnd) / (1 - tipEnd))) : 1);
+    const R = ribbon(P, wf);
+    let cut = '';
+    const sm = R.sm, n = sm.length, side = o.side || 1;
+    for (let i = 2; i < n * tipEnd - 2; i += 2) {
+      const s = sm[i], e = sm[i + 2];
+      cut += `M${f(s.x + s.nx * side * s.w * .14)} ${f(s.y + s.ny * side * s.w * .14)}L${f(e.x + e.nx * side * e.w * .8)} ${f(e.y + e.ny * side * e.w * .8)}`;
+      if (o.both) cut += `M${f(s.x - s.nx * side * s.w * .14)} ${f(s.y - s.ny * side * s.w * .14)}L${f(e.x - e.nx * side * e.w * .8)} ${f(e.y - e.ny * side * e.w * .8)}`;
+    }
+    const rib = poly(sm.slice(1, Math.floor(n * tipEnd)).map((s) => [s.x, s.y]));
+    return `<path d="${R.d}"/><path d="${rib}" fill="none" stroke="${CREAM}" stroke-width="1" stroke-linecap="round" class="d"/><path d="${cut}" fill="none" stroke="${CREAM}" stroke-width=".6" stroke-linecap="round" class="d"/>`;
+  }
+  /* lông bao nhỏ đầu tròn (vảy) */
+  const scale = (x, y, a, L, W) => {
+    const r = (a * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), px = -s, py = c;
+    const p = (u, v) => `${f(x + c * u + px * v)} ${f(y + s * u + py * v)}`;
+    return `<path d="M${p(0, -W * .45)}C${p(L * .55, -W * .75)} ${p(L * 1.05, -W * .55)} ${p(L, 0)}C${p(L * 1.05, W * .55)} ${p(L * .55, W * .75)} ${p(0, W * .45)}Z"/>` +
+      `<path d="M${p(L * .2, 0)}L${p(L * .78, 0)}" stroke="${CREAM}" stroke-width=".7" fill="none" class="d"/>`;
+  };
+
   function phoenix(seed) {
     const r = rnd(seed), j = (k) => (r() - .5) * k;
-    const bz = (p, t) => { const m = 1 - t; return [0, 1].map((k) => m * m * m * p[0][k] + 3 * m * m * t * p[1][k] + 3 * m * t * t * p[2][k] + t * t * t * p[3][k]); };
-    const bzd = (p, t) => { const m = 1 - t; return [0, 1].map((k) => 3 * m * m * (p[1][k] - p[0][k]) + 6 * m * t * (p[2][k] - p[1][k]) + 3 * t * t * (p[3][k] - p[2][k])); };
-    function plume(p, w0, w1) {
-      const N = 26, L = [], R = [], mid = [];
-      for (let i = 0; i <= N; i++) {
-        const t = i / N, [x, y] = bz(p, t), [dx, dy] = bzd(p, t), l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
-        let w = w0 + (w1 - w0) * t; if (t > .86) w *= Math.max(.05, 1 - (t - .86) / .14);
-        L.push([x + nx * w, y + ny * w]); R.push([x - nx * w, y - ny * w]); mid.push([x, y, nx, ny, w]);
-      }
-      let s = `<path d="M${L.concat(R.reverse()).map((q) => `${f(q[0])} ${f(q[1])}`).join('L')}Z"/>`;
-      let cuts = '';
-      for (let i = 1; i < 21; i++) {
-        const [x, y, nx, ny, w] = mid[i], [x2, y2] = mid[i + 2];
-        [1, -1].forEach((sd) => { cuts += `M${f(x + nx * sd * w * .12)} ${f(y + ny * sd * w * .12)}Q${f(x + nx * sd * w * .5)} ${f(y + ny * sd * w * .5)} ${f(x2 + nx * sd * w * .82)} ${f(y2 + ny * sd * w * .82)}`; });
-      }
-      s += `<path d="M${mid.slice(1, 22).map((q) => `${f(q[0])} ${f(q[1])}`).join('L')}" stroke="${CREAM}" stroke-width=".8" fill="none" class="d"/><path d="${cuts}" stroke="${CREAM}" stroke-width=".6" stroke-linecap="round" fill="none" class="d"/>`;
-      const [ex, ey] = bz(p, .88), [ddx, ddy] = bzd(p, .88), a = deg(Math.atan2(ddy, ddx)), ew = w1 * 1.15;
-      s += `<g transform="translate(${f(ex)} ${f(ey)}) rotate(${f(a)})"><ellipse rx="${f(ew * 2.1)}" ry="${f(ew * 1.25)}"/><ellipse rx="${f(ew * 1.35)}" ry="${f(ew * .75)}" fill="${CREAM}" class="d"/><ellipse rx="${f(ew * .7)}" ry="${f(ew * .42)}" class="g"/></g>`;
-      return s;
-    }
-    const T = [140, 205];
-    const tails = [[T, [110, 260], [40, 290], [-6, 386]], [T, [92, 236], [20, 246], [-30, 304]], [T, [126, 270], [90, 340], [104, 404]], [T, [88, 222], [10, 212], [-34, 238]], [T, [138, 262], [160, 340], [190, 398]]]
-      .map((p, i) => plume(p.map((q, k) => (k ? [q[0] + j(10), q[1] + j(10)] : q)), 4.5, (i === 2 ? 9 : 8) + j(1.5))).join('');
-    let wing = '';
-    const S = [172, 148];
-    [[.55, 11, 6], [1, 10, 0]].forEach(([k, w, off]) => {
-      for (let i = 0; i < 9; i++) {
-        const a = -170 + i * 13 + off + j(5), L = (126 - Math.abs(i - 4) * 9) * k * (.94 + r() * .12);
-        const ww = w + j(2), b = L * .2 * (i < 4 ? -1 : 1) * k;
-        const fd = `M0 0C${f(-ww)} ${f(-L * .28)} ${f(-ww * .9 + b * .5)} ${f(-L * .72)} ${f(b)} ${f(-L)}C${f(ww * .7 + b * .5)} ${f(-L * .74)} ${f(ww)} ${f(-L * .3)} 0 0Z`;
-        let barbs = '';
-        for (let q = 1; q < 9; q++) { const t = q / 9, cx = b * t * t, cy = -L * t, wq = ww * Math.sin(Math.PI * Math.min(1, t * 1.1)) * .8; barbs += `M${f(cx)} ${f(cy)}L${f(cx - wq)} ${f(cy - L * .07)}M${f(cx)} ${f(cy)}L${f(cx + wq)} ${f(cy - L * .07)}`; }
-        wing += `<g transform="translate(${S[0]} ${S[1]}) rotate(${f(a + 90)})"><path d="${fd}"/><path d="M0 -4Q${f(b * .3)} ${f(-L * .5)} ${f(b * .92)} ${f(-L * .92)}" stroke="${CREAM}" stroke-width=".9" fill="none" class="d"/><path d="${barbs}" stroke="${CREAM}" stroke-width=".5" fill="none" class="d"/></g>`;
+    let s = '';
+    /* --- đuôi: tua xoắn + lông mắt công, uốn chữ S, dài --- */
+    const T = [190, 262];
+    const tendril = (P, w0) => {
+      const R = ribbon(P.map((q, k) => (k ? [q[0] + j(5), q[1] + j(5)] : q)), (t) => w0 * (1 - t * .8) + .7, 14);
+      let comb = '';
+      for (let k = 3; k < R.sm.length * .72; k += 3) { const a = R.sm[k], b = R.sm[k + 2]; comb += `M${f(a.x + a.nx * a.w * .05)} ${f(a.y + a.ny * a.w * .05)}L${f(b.x + b.nx * b.w * .78)} ${f(b.y + b.ny * b.w * .78)}`; }
+      return `<path d="${R.d}"/><path d="${comb}" stroke="${CREAM}" stroke-width=".7" fill="none" stroke-linecap="round" class="d"/>`;
+    };
+    // lông mắt công rộng (kiểu đuôi trĩ), xoè quạt
+    const plume = (P, W) => {
+      const R = ribbon(P.map((q, k) => (k ? [q[0] + j(4), q[1] + j(4)] : q)), (t) => W * (.3 + .55 * Math.sin(Math.PI * Math.min(1, .12 + t * .7))), 14);
+      const n = R.sm.length, k = n - 1, e = R.sm[k], ang = Math.atan2(e.ny, e.nx) * 57.3 + 90;
+      let comb = '';
+      for (let i = 3; i < k - 3; i += 2) { const a = R.sm[i], b = R.sm[i + 3]; [1, -1].forEach((sd) => { comb += `M${f(a.x + a.nx * sd * a.w * .1)} ${f(a.y + a.ny * sd * a.w * .1)}L${f(b.x + b.nx * sd * b.w * .82)} ${f(b.y + b.ny * sd * b.w * .82)}`; }); }
+      return `<path d="${R.d}"/><path d="${poly(R.sm.slice(2, k - 3).map((q) => [q.x, q.y]))}" stroke="${CREAM}" stroke-width=".9" fill="none" class="d"/><path d="${comb}" stroke="${CREAM}" stroke-width=".55" fill="none" class="d"/>` +
+        `<g transform="translate(${f(e.x)} ${f(e.y)}) rotate(${f(ang)})"><path d="M0 -${W * 1.7}C${W * 1.25} -${W * 1.3} ${W * 1.4} ${W * .8} 0 ${W * 1.7}C-${W * 1.4} ${W * .8} -${W * 1.25} -${W * 1.3} 0 -${W * 1.7}Z"/>` +
+        `<path d="M0 -${f(W * 1.15)}C${f(W * .8)} -${f(W * .9)} ${f(W * .92)} ${f(W * .5)} 0 ${f(W * 1.15)}C-${f(W * .92)} ${f(W * .5)} -${f(W * .8)} -${f(W * .9)} 0 -${f(W * 1.15)}Z" fill="${CREAM}" class="d"/>` +
+        `<path d="M0 -${f(W * .65)}C${f(W * .45)} -${f(W * .5)} ${f(W * .52)} ${f(W * .3)} 0 ${f(W * .65)}C-${f(W * .52)} ${f(W * .3)} -${f(W * .45)} -${f(W * .5)} 0 -${f(W * .65)}Z" class="g"/><circle cy="-${f(W * .2)}" r="${f(W * .16)}" fill="${CREAM}" class="d"/></g>`;
+    };
+    // tua xoắn mảnh, cuộn tròn ở cuối
+    const spiral = (P, w0) => {
+      const R = ribbon(P, (t) => w0 * (1 - t * .75) + .6, 16);
+      let comb = '';
+      for (let k = 3; k < R.sm.length * .6; k += 3) { const a = R.sm[k], b = R.sm[k + 2]; comb += `M${f(a.x)} ${f(a.y)}L${f(b.x + b.nx * b.w * .8)} ${f(b.y + b.ny * b.w * .8)}`; }
+      return `<path d="${R.d}"/><path d="${comb}" stroke="${CREAM}" stroke-width=".6" fill="none" class="d"/>`;
+    };
+    s += spiral([T, [140, 276], [92, 290], [54, 316], [34, 352], [36, 384], [54, 400], [74, 396], [82, 380], [74, 366], [60, 368], [58, 380], [66, 384]], 4.5);
+    s += spiral([T, [214, 290], [254, 312], [290, 338], [310, 370], [306, 398], [288, 410], [270, 402], [268, 386], [280, 378], [292, 384], [290, 394]], 4.2);
+    s += plume([T, [150, 300], [112, 336], [90, 384], [88, 432]], 8.5);
+    s += plume([T, [170, 312], [168, 364], [182, 410], [192, 452]], 9);
+    s += plume([T, [192, 304], [222, 344], [252, 380], [272, 420]], 8);
+    // lông phủ đuôi hình lửa
+    [[112, 74], [130, 96], [148, 78], [166, 60]].forEach(([a, L]) => { s += feather(T[0] + 6, T[1] - 4, a + j(5), L, 9, .75, 1.4); });
+
+    /* --- cánh xa (sau cổ, chĩa lên) --- */
+    const S2 = [252, 196];
+    [-146, -132, -118, -104].forEach((a, i) => { s += feather(S2[0], S2[1], a + j(3), [120, 134, 128, 108][i] + j(5), 8.5, .5, 1); });
+
+    /* --- thân thon --- */
+    const B = ribbon([[258, 184], [244, 212], [224, 238], [200, 256], [182, 264]], (t) => 7 + 15 * Math.sin(Math.PI * Math.min(1, t * 1.05)) * (1 - t * .3));
+    s += `<path d="${B.d}"/>`;
+    let bs = '';
+    B.sm.forEach((q, i) => { if (i % 3 || i < 4 || i > B.sm.length - 6) return; for (let v = -.5; v <= .51; v += .5) { const x = q.x + q.nx * q.w * v, y = q.y + q.ny * q.w * v, ang = Math.atan2(q.ny, q.nx); bs += `M${f(x + Math.cos(ang) * 3.8)} ${f(y + Math.sin(ang) * 3.8)}A3.8 3.8 0 0 1 ${f(x - Math.cos(ang) * 3.8)} ${f(y - Math.sin(ang) * 3.8)}`; } });
+    s += `<path d="${bs}" stroke="${CREAM}" stroke-width=".8" fill="none" class="d"/>`;
+
+    /* --- cánh gần: giương cao về phía sau --- */
+    const S1 = [236, 204];
+    const prim = [-194, -180, -166, -152, -138, -124];
+    prim.forEach((a, i) => { s += feather(S1[0] - 2, S1[1] - 2, a + j(3), [96, 118, 138, 156, 166, 150][i] + j(5), 9.5, .55 + i * .03, 1.2); });
+    [-198, -188, -178, -168].forEach((a, i) => { s += feather(S1[0], S1[1] + 2, a + j(4), 74 - i * 4 + j(5), 10, .4, .8, { both: true }); });
+    [[34, 18, 9], [20, 13, 7.5]].forEach(([rad, L, W], row) => {
+      for (let a = -196; a <= -112; a += 16 - row * 3) {
+        const ar = (a * Math.PI) / 180;
+        s += scale(S1[0] + Math.cos(ar) * rad * .3, S1[1] + Math.sin(ar) * rad * .3, a + j(5), L + rad * .45, W);
       }
     });
-    const covert = Array.from({ length: 7 }, (_, i) => `<g transform="translate(${S[0] - 6} ${S[1] + 4}) rotate(${f(-150 + i * 16 + 90 + j(6))})"><path d="${pet(10, 34 + j(6))}"/></g>`).join('');
-    let scales = '';
-    for (let row = 0, y = 128; y < 232; y += 9, row++) for (let x = 96 + (row % 2) * 6; x < 236; x += 12) scales += `M${f(x - 6 + j(.8))} ${y}A6 6 0 0 0 ${f(x + 6 + j(.8))} ${y}`;
-    const body = 'M198 112C222 148 212 196 166 212C132 222 116 202 126 180C138 156 168 144 198 112Z';
-    return `<clipPath id="phB${seed}"><path d="${body}"/></clipPath>${tails}${wing}<path d="${body}"/>` +
-      `<g clip-path="url(#phB${seed})"><path d="${scales}" fill="none" stroke="${CREAM}" stroke-width="1.2" class="d"/></g>${covert}` +
-      `<path d="M184 136C184 104 200 80 222 60L236 69C218 86 206 108 202 136Z"/><path d="M190 118Q200 116 208 120M196 102Q205 100 212 104M204 88Q211 86 217 90" fill="none" stroke="${CREAM}" stroke-width="1.1" class="d"/>` +
-      `<ellipse cx="232" cy="60" rx="11.5" ry="10.5"/><path d="M242 55Q258 55 270 64Q256 62 242 66Z"/>` +
-      `<path d="M226 49C218 32 224 14 242 8C232 20 232 34 236 44Z"/><path d="M232 47C232 28 246 16 264 18C250 26 244 36 242 46Z"/><path d="M222 52C206 42 204 24 214 12C214 26 218 40 228 48Z"/><circle cx="242" cy="8" r="3"/><circle cx="264" cy="18" r="3"/><circle cx="214" cy="12" r="3"/>` +
-      `<circle cx="236" cy="57" r="3.6" fill="${CREAM}" class="d"/><circle cx="236.6" cy="57" r="1.7" class="g"/>` +
-      `<path d="M190 124C176 132 166 146 160 160" fill="none" stroke="${CREAM}" stroke-width=".8" class="d"/>`;
+
+    /* --- cổ chữ S, đầu, mào --- */
+    const N = ribbon([[244, 214], [262, 186], [268, 178], [272, 150], [262, 128], [264, 108], [282, 92]], (t) => 9.5 - t * 5.5);
+    s += `<path d="${N.d}"/>`;
+    let ns = '';
+    N.sm.forEach((q, i) => { if (i % 4 || i < 3 || i > N.sm.length - 6) return; const x = q.x, y = q.y; ns += `M${f(x - q.nx * q.w * .55 - q.ny * 2.5)} ${f(y - q.ny * q.w * .55 + q.nx * 2.5)}Q${f(x)} ${f(y)} ${f(x + q.nx * q.w * .55 - q.ny * 2.5)} ${f(y + q.ny * q.w * .55 + q.nx * 2.5)}`; });
+    s += `<path d="${ns}" stroke="${CREAM}" stroke-width=".75" fill="none" class="d"/>`;
+    [[[288, 80], [280, 64], [266, 54], [250, 54], [240, 60]],
+      [[292, 79], [292, 62], [284, 46], [270, 38], [256, 38]],
+      [[285, 83], [270, 78], [256, 80], [244, 88], [236, 98]]]
+      .forEach((P, i) => {
+        const R = ribbon(P, (t) => 2.1 - t * 1.2, 12), e = R.sm[R.sm.length - 1], ang = Math.atan2(e.ny, e.nx) * 57.3 + 90 + 180;
+        s += `<path d="${R.d}"/><g transform="translate(${f(e.x)} ${f(e.y)}) rotate(${f(ang)})"><path d="M0 0C4 -2 5 -8 0 -12C-5 -8 -4 -2 0 0Z"/><circle cy="-6" r="1.4" fill="${CREAM}" class="d"/></g>`;
+      });
+    s += `<path d="M280 87C280 79 288 74 296 75C304 76 308 83 306 90C303 97 292 99 286 97C282 95 280 91 280 87Z"/>` +
+      `<path d="M304 81C316 79 325 84 329 95C322 90 314 90 306 92Z"/><path d="M306 92C312 92 317 94 319 98C314 96 309 96 305 96Z"/>` +
+      `<path d="M286 85Q294 80 302 84Q296 89 286 87Z" fill="${CREAM}" class="d"/><circle cx="297.5" cy="84.5" r="1.8" class="g"/><path d="M286 86Q278 87 272 93" stroke="${CREAM}" stroke-width=".9" fill="none" class="d"/>` +
+      `<path d="${ribbon([[300, 97], [298, 110], [290, 120], [281, 122]], (t) => 3 - t * 2.3, 10).d}"/>` +
+      `<path d="${ribbon([[294, 98], [287, 112], [276, 118]], (t) => 2.4 - t * 1.9, 10).d}"/>`;
+    return s;
   }
+
   /* một con phượng cắt giấy: lớp lót kem (viền hở) + lớp giấy xanh */
   function bird(seed, t, halo = 8) {
     const g = phoenix(seed);
     const backing = g.replace(/ class="d"/g, ' opacity="0"').replace(/ class="g"/g, '');
     const front = g.replace(/ class="g"/g, ` fill="${GREEN}"`).replace(/ class="d"/g, '');
     return `<g transform="${t}"><g filter="url(#cut2)"><g filter="url(#pc)" fill="${CREAM}" stroke="${CREAM}" stroke-width="${halo}" stroke-linejoin="round">${backing}</g></g>` +
-      `<g filter="url(#cut)"><g filter="url(#pg)" fill="${GREEN}">${front}</g></g></g>`;
+      `<g filter="url(#cut)"><g filter="url(#pg)" fill="${GREEN}" stroke="${CREAM}" stroke-width="1.15" stroke-linejoin="round">${front}</g></g></g>`;
   }
   const XI = (() => {
     let d = 'M2 13H98V20H2ZM0 58H100V65H0Z';
@@ -92,11 +188,11 @@
 
   add('phuong', 'hero', 600, 800, DEFS,
     `<g filter="url(#cut2)"><rect x="-10" y="300" width="620" height="150" fill="${GREEN}" filter="url(#pg)"/></g>` +
-    bird(3, 'translate(-96 300) scale(1.16)') + bird(7, 'translate(690 -50) scale(-1.04 1.04)') +
-    `<g transform="translate(372 430)">${blossom(5)}</g>` + xi(196, 246, 2.08));
-  add('phuong', 'bird', 360, 460, DEFS, bird(11, 'translate(50 14)'), { trim: true });
+    `<g transform="translate(600 -26) scale(-.82 .82)">${blossom(5)}</g>` +
+    bird(3, 'translate(-82 188) scale(.84)') + bird(7, 'translate(682 188) scale(-.84 .84)') + xi(196, 246, 2.08));
+  add('phuong', 'bird', 400, 500, DEFS, bird(11, 'translate(20 10)'), { trim: true });
   add('phuong', 'blossom', 240, 240, DEFS, blossom(9));
   add('phuong', 'footer', 600, 260, DEFS,
-    `<g filter="url(#cut2)"><rect x="-10" y="170" width="620" height="100" fill="${GREEN}" filter="url(#pg)"/></g>` +
-    bird(13, 'translate(40 96) scale(.62)', 7) + bird(17, 'translate(560 96) scale(-.62 .62)', 7) + xi(252, 142, .96));
+    `<g filter="url(#cut2)"><rect x="-10" y="176" width="620" height="100" fill="${GREEN}" filter="url(#pg)"/></g>` +
+    bird(13, 'translate(70 44) scale(.44)', 7) + bird(17, 'translate(530 44) scale(-.44 .44)', 7) + xi(255, 140, .9));
 })();

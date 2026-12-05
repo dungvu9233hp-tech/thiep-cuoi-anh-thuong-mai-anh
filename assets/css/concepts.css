@@ -228,12 +228,12 @@
 [data-concept="phuong"] body { font-size: 17px; }
 [data-concept="phuong"] .intro-names { font-family: var(--f-display); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(30px, 8.6vw, 44px); }
 [data-concept="phuong"] .intro-names em { font-style: italic; text-transform: none; }
-[data-concept="phuong"] .ia-l, [data-concept="phuong"] .ia-r { width: clamp(150px, 40vw, 320px); }
-[data-concept="phuong"] .ia-l { left: -9%; bottom: -5%; }
-[data-concept="phuong"] .ia-r { right: -9%; top: -5%; transform: scaleX(-1); }
-[data-concept="phuong"] .ia-bl, [data-concept="phuong"] .ia-tr { width: clamp(120px, 28vw, 220px); opacity: .5; filter: none; }
-[data-concept="phuong"] .ia-bl { right: 2%; bottom: 1%; }
-[data-concept="phuong"] .ia-tr { left: 2%; top: 2%; transform: scale(-1, -1); }
+[data-concept="phuong"] .ia-l, [data-concept="phuong"] .ia-r { width: clamp(130px, 34vw, 260px); bottom: -3%; }
+[data-concept="phuong"] .ia-l { left: -4%; }
+[data-concept="phuong"] .ia-r { right: -4%; transform: scaleX(-1); }
+[data-concept="phuong"] .ia-bl, [data-concept="phuong"] .ia-tr { width: clamp(120px, 30vw, 230px); opacity: .55; filter: none; top: 1%; }
+[data-concept="phuong"] .ia-tr { left: 1%; transform: rotate(90deg) scaleY(-1); }
+[data-concept="phuong"] .ia-bl { right: 1%; transform: rotate(-90deg); }
 
 /* chữ dùng font serif thay cho chữ viết tay */
 [data-concept="phuong"] .sec-kicker,

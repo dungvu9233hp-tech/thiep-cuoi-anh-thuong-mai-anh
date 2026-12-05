@@ -337,9 +337,26 @@
 
     <div class="wish-board rv" style="--d:.1s">
       <div class="wish-board-head">
-        <h3><b id="wTotal">0</b> lời chúc phúc</h3>
+        <h3><b id="wTotal">0</b><span>lời chúc phúc</span></h3>
         <span class="live" id="liveBadge" hidden><i></i>Trực tiếp</span>
       </div>
+
+      <figure class="wish-feature" id="wishFeature" hidden>
+        <svg class="wf-c wf-c--tl" aria-hidden="true"><use href="#corner"/></svg><svg class="wf-c wf-c--tr" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="wf-c wf-c--bl" aria-hidden="true"><use href="#corner"/></svg><svg class="wf-c wf-c--br" aria-hidden="true"><use href="#corner"/></svg>
+        <span class="wf-mono" id="wfMono" aria-hidden="true"></span>
+        <div class="wf-body" id="wfBody" aria-live="polite">
+          <blockquote class="wf-text" id="wfText"></blockquote>
+          <figcaption class="wf-cap"><span class="wf-name" id="wfName"></span><time class="wf-time" id="wfTime"></time></figcaption>
+        </div>
+        <div class="wf-nav">
+          <button type="button" id="wfPrev" aria-label="Lời chúc trước"><svg><use href="#ic-chev"/></svg></button>
+          <span class="wf-count" id="wfCount"></span>
+          <button type="button" id="wfNext" aria-label="Lời chúc sau"><svg><use href="#ic-chev"/></svg></button>
+        </div>
+      </figure>
+
+      <p class="wish-list-title" id="wishListTitle" hidden>Tất cả lời chúc</p>
       <ul class="wish-list" id="wishList" aria-live="polite"></ul>
       <p class="wish-empty" id="wishEmpty" hidden>Hãy là người đầu tiên gửi lời chúc đến cô dâu &amp; chú rể ♥</p>
       <div class="center"><button class="btn-ghost" id="wMore" type="button" hidden>Xem thêm lời chúc</button></div>
