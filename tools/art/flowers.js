@@ -342,4 +342,165 @@ ${ink('ink', 1.3)}${blur('bl1', 1.2)}${blur('bl3', 3)}${blur('bl6', 6)}`;
       twig('M0 520Q300 430 600 450T1200 400', 6) + cleaf(1100, 410, 60, 118, 'lf2') + nest(180, 480, 72, 61) + nest(600, 440, 96, 62) + nest(880, 436, 76, 63) +
       at(330, 460, 0, 1.4, cbud(64)) + shadow(600, 460, 120, 34) + at(600, 440, 0, 2.2, camellia(65)) + shadow(880, 450, 80, 24) + at(880, 436, 0, 1.5, camellia(66)) + shadow(180, 490, 70, 22) + at(180, 480, 0, 1.3, camellia(67)));
   }
+
+  /* =====================================================================
+     HOA LY — theo giống đang được chuộng cho tiệc cưới:
+     lykep  — ly kép trắng viền hồng (Roselily / double Oriental, không nhị, nhiều tầng cánh)
+     lyhong — ly Sorbonne (Oriental hồng): 6 cánh nhọn mép gợn, đầu cánh cong ngược,
+              sọc hồng giữa cánh, mép trắng, đốm & gai thịt đỏ tía gần họng, họng xanh, 6 nhị bao phấn nâu cam
+     rum    — hoa rum / calla trắng (Zantedeschia aethiopica): mo hoa hình phễu, mép loe, đầu nhọn quặp,
+              bông mo vàng bên trong, cuống dài nhẵn, bó cổ dài thắt nơ
+     ===================================================================== */
+  /* cánh ly: gốc hẹp, phình giữa, nhọn đầu, mép gợn; bend: đầu cánh lệch sang bên */
+  function lilyD(L, w, o = {}) {
+    const { wave = .5, seed = 1, bend = 0, k = 5 } = o, r = rnd(seed), ph = r() * 6, ph2 = r() * 6;
+    const side = (s, phase) => {
+      const P = [];
+      for (let i = 0; i <= 26; i++) {
+        const t = i / 26;
+        let hw = w * (t < .45 ? .2 + .8 * Math.sin((t / .45) * Math.PI / 2) : Math.pow(Math.cos(((t - .45) / .55) * Math.PI / 2), .85));
+        hw *= 1 + wave * .1 * Math.sin(k * t * Math.PI * 2 + phase) * Math.min(1, t * 2);
+        P.push([s * hw + bend * L * t * t * t, -L * t]);
+      }
+      return P;
+    };
+    const A = side(-1, ph), B = side(1, ph2).reverse();
+    return smooth(A.concat(B.slice(1))) + 'Z';
+  }
+  const tepal = (x, y, rot, L, w, o = {}) => {
+    const d = lilyD(L, w, o), fl = o.fl || `p${(fiCount = (fiCount + 1) % 3)}`, id = 'c' + (++clipN);
+    let over = '';
+    if (o.stripe) over += `<path d="M0 ${f(-L * .04)}Q${f(o.bend * L * .2 || 0)} ${f(-L * .5)} ${f((o.bend || 0) * L * .7)} ${f(-L * .86)}" stroke="${o.stripe}" stroke-width="${f(w * .7)}" stroke-linecap="round" fill="none" opacity=".75" filter="url(#bl3)"/>`;
+    if (o.throat) over += `<ellipse cx="0" cy="${f(-L * .1)}" rx="${f(w * .32)}" ry="${f(L * .16)}" fill="${o.throat}" opacity=".7" filter="url(#bl3)"/>`;
+    if (o.spots) { const r = rnd((o.seed || 1) * 7); for (let i = 0; i < o.spots; i++) { const t = .1 + r() * .42, sx = (r() - .5) * w * (.5 + t), rr = .5 + r() * 1.1; over += `<ellipse cx="${f(sx + (o.bend || 0) * L * t ** 3)}" cy="${f(-L * t)}" rx="${f(rr)}" ry="${f(rr * (1.2 + r()))}" fill="${o.spotC || '#9a1f4f'}" fill-opacity="${f(.55 + r() * .4)}"/>`; } }
+    if (o.edge) over += `<path d="${d}" fill="none" stroke="${o.edge}" stroke-width="${f(w * .32)}" opacity=".85" filter="url(#bl3)"/>`;
+    return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${o.sx || 1} ${o.sy || 1})"><clipPath id="${id}"><path d="${d}"/></clipPath><g filter="url(#${fl})"><path d="${d}" fill="url(#${o.g || 'pA'})"/>` +
+      `<g clip-path="url(#${id})">${over}</g><path d="${d}" fill="url(#pH)"/></g>` +
+      `<path d="M0 ${f(-L * .06)}Q${f((o.bend || 0) * L * .15)} ${f(-L * .5)} ${f((o.bend || 0) * L * .72)} ${f(-L * .9)}" stroke="${o.vc || '#fff'}" stroke-opacity="${o.vo || .55}" stroke-width=".7" fill="none"/></g>`;
+  };
+  let clipN = 0;
+
+  /* bố cục chung cho hai giống ly (hoa nở nhìn chếch, nụ dài, lá mác mọc so le) */
+  function lilySet(d, DEFS, F, B, rib) {
+    const along = (x0, y0, x1, y1, n, L, seed, g = 'lf') => { const r = rnd(seed); let o = ''; for (let i = 0; i < n; i++) { const t = .2 + .7 * (i / Math.max(1, n - 1)), x = lerp(x0, x1, t), y = lerp(y0, y1, t), base = Math.atan2(y1 - y0, x1 - x0) * 57.3 + 90; o += lleaf(x, y, base + (i % 2 ? 1 : -1) * (38 + r() * 20), L * (.8 + r() * .4), i % 2 ? 'lf2' : g); } return o; };
+    const S = (x0, y0, x1, y1, w = 4) => lstem(`M${x0} ${y0}Q${f((x0 + x1) / 2 + (x1 - x0) * .1)} ${f((y0 + y1) / 2)} ${x1} ${y1}`, w);
+    const fl = (x, y, rot, sc, seed, tilt) => shadow(x, y + 10 * sc, 50 * sc, 18 * sc, .12) + at(x, y, rot, sc, F(seed, undefined, tilt));
+    const bd = (x, y, rot, L) => at(x, y, rot, 1, B(L));
+    const T = [262, 486];
+    add(d, 'bouquet', 520, 660, DEFS,
+      S(...T, 170, 300) + S(...T, 356, 292) + S(...T, 262, 196) + S(...T, 150, 196, 3) + S(...T, 384, 182, 3) + S(...T, 226, 330) + S(...T, 306, 336) +
+      [244, 256, 268, 280].map((x) => lstem(`M262 486Q${(262 + x) / 2} 556 ${x} 636`, 4)).join('') +
+      along(...T, 170, 300, 3, 74, 1) + along(...T, 356, 292, 3, 76, 2) + along(...T, 262, 196, 4, 66, 3) + along(...T, 150, 196, 2, 62, 4) + along(...T, 384, 182, 2, 62, 5) +
+      bd(150, 200, -24, 64) + bd(384, 186, 22, 60) +
+      fl(170, 296, -18, 1.18, 7, .8) + fl(356, 290, 22, 1.14, 9, .78) + fl(262, 206, 4, 1.22, 11, .84) + fl(262, 342, 30, .9, 13, .7) +
+      at(262, 486, -6, 1, rib), { trim: true, pad: 90 });
+    add(d, 'corner', 420, 480, DEFS, S(440, 0, 300, 160, 4.5) + S(330, 120, 220, 280, 3.5) + along(440, 0, 300, 160, 3, 80, 21) + along(330, 120, 220, 280, 2, 64, 22) +
+      bd(220, 280, -140, 66) + fl(296, 158, -10, 1.3, 23, .8));
+    add(d, 'bloom', 580, 540, DEFS, S(40, 430, 470, 250, 4.5) + along(40, 430, 470, 250, 4, 84, 31) + S(250, 350, 420, 200, 3.5) +
+      bd(420, 204, 40, 70) + fl(250, 330, -6, 1.6, 33, .78), { trim: true, pad: 90 });
+    add(d, 'spread', 520, 520, DEFS, S(0, 60, 320, 330, 5) + along(0, 60, 320, 330, 3, 96, 41) + S(150, 170, 270, 110, 3.5) + bd(272, 112, 70, 66) +
+      fl(250, 262, 12, 1.4, 43, .8));
+    add(d, 'sprig', 300, 320, DEFS, S(150, 320, 140, 140, 3.6) + lleaf(148, 270, -40, 70) + lleaf(146, 236, 44, 64, 'lf2') + lleaf(143, 196, -30, 56) + bd(140, 146, 0, 84), { trim: true, pad: 90 });
+    add(d, 'footer', 1200, 620, DEFS,
+      lstem('M0 540Q300 450 600 470T1200 420', 5.5) + along(0, 540, 600, 470, 4, 100, 61) + along(600, 470, 1200, 420, 4, 96, 62) +
+      S(420, 480, 330, 380, 3.5) + bd(330, 384, -30, 72) + S(960, 450, 1060, 360, 3.5) + bd(1060, 364, 40, 66) +
+      fl(600, 450, -4, 2, 65, .76) + fl(860, 446, 10, 1.4, 66, .8) + fl(210, 500, -14, 1.3, 67, .82));
+  }
+  const lleaf = (x, y, rot, L, g = 'lf') => leaf(x, y, rot, L, L * .16, g, { gloss: true, mid: '#cfe0bd', side: false });
+  const lstem = (d, w = 4) => stem(d, w, '#4e7445', '#a7c486');
+  const lbud = (L, g = 'bud', tip = '#e9a7bc') => {
+    const d = `M0 0C${f(L * .1)} ${f(-L * .25)} ${f(L * .2)} ${f(-L * .62)} ${f(L * .05)} ${f(-L * .98)}Q0 ${f(-L * 1.04)} ${f(-L * .05)} ${f(-L * .98)}C${f(-L * .2)} ${f(-L * .62)} ${f(-L * .1)} ${f(-L * .25)} 0 0Z`;
+    return `<g filter="url(#p2)"><path d="${d}" fill="url(#${g})"/></g><path d="M0 ${f(-L * .1)}Q${f(L * .06)} ${f(-L * .6)} 0 ${f(-L * .96)}M${f(-L * .07)} ${f(-L * .3)}Q${f(-L * .1)} ${f(-L * .7)} ${f(-L * .03)} ${f(-L * .94)}" stroke="#fff" stroke-opacity=".45" stroke-width=".7" fill="none"/>` +
+      `<ellipse cx="0" cy="${f(-L * .9)}" rx="${f(L * .06)}" ry="${f(L * .1)}" fill="${tip}" opacity=".6" filter="url(#bl1)"/>`;
+  };
+
+  /* ---------- LY SORBONNE ---------- */
+  {
+    const DEFS = BASEFX([.86, .6, .7], [.5, .64, .5]) + HL('#c2477a') +
+      lin('pA', [[0, '#d7e3b0'], [.12, '#f6c2d4'], [.5, '#ee95b3'], [.85, '#f6c4d4'], [1, '#fbe4ec']]) +
+      lin('pE', [[0, '#fff', 0], [.35, '#fff', 0], [1, '#fff', .9]], 1, 0, 0, 0) +
+      lin('bud', [[0, '#9cb779'], [.55, '#d9b9b0'], [1, '#f0a9bf']]) +
+      lin('lf', [[0, '#2c5735'], [.55, '#457a48'], [1, '#79a464']]) +
+      lin('lf2', [[0, '#386343'], [1, '#93b97c']]);
+    /* hoa nở nhìn chếch: 3 lá đài (hẹp, ở sau) + 3 cánh (rộng, ở trước), nhị toả ra */
+    function sorbonne(seed, L = 70, tilt = .8) {
+      const r = rnd(seed), v = () => r() - .5, off = v() * 20;
+      let back = '', front = '', st = '';
+      const T = (a, Lk, wk, i) => tepal(0, 0, a, L * Lk, L * wk, { g: 'pA', wave: .45, k: 4, seed: seed + i * 5, bend: (i % 2 ? 1 : -1) * .07, stripe: '#de5d8d', edge: '#fffafc', spots: 18, sy: 1, throat: '#cfe0a0', vc: '#fff', vo: .5 });
+      [30, 150, 270].forEach((a, i) => { back += T(a + off + v() * 8, 1.04 + v() * .08, .23, i); });
+      [90, 210, 330].forEach((a, i) => { front += T(a + off + v() * 8, .98 + v() * .08, .31, i + 3); });
+      // nhị: chỉ nhị xanh trắng cong ra, bao phấn nâu cam hình thoi nằm ngang
+      for (let i = 0; i < 6; i++) {
+        const a = (off + 60 * i + 15 + v() * 14) / 57.3, l = L * (.55 + v() * .1), ex = Math.cos(a) * l, ey = Math.sin(a) * l;
+        st += `<path d="M0 0Q${f(ex * .5 - ey * .12)} ${f(ey * .5 + ex * .12)} ${f(ex)} ${f(ey)}" stroke="#d9e4bf" stroke-width="1.6" fill="none" stroke-linecap="round"/>` +
+          `<ellipse cx="${f(ex)}" cy="${f(ey)}" rx="${f(L * .065)}" ry="${f(L * .022)}" transform="rotate(${f(a * 57.3 + 90 + v() * 30)} ${f(ex)} ${f(ey)})" fill="#9a4a22"/>` +
+          `<ellipse cx="${f(ex - .6)}" cy="${f(ey - .6)}" rx="${f(L * .035)}" ry="${f(L * .01)}" transform="rotate(${f(a * 57.3 + 90)} ${f(ex)} ${f(ey)})" fill="#d4874a" opacity=".8"/>`;
+      }
+      const pa = (off - 75) / 57.3, pl = L * .62;
+      st += `<path d="M0 0Q${f(Math.cos(pa) * pl * .5)} ${f(Math.sin(pa) * pl * .4)} ${f(Math.cos(pa) * pl)} ${f(Math.sin(pa) * pl)}" stroke="#cfdcae" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="${f(Math.cos(pa) * pl)}" cy="${f(Math.sin(pa) * pl)}" r="${f(L * .035)}" fill="#8fa865"/>`;
+      return `<g transform="scale(1 ${tilt})">${back}${front}<circle r="${f(L * .07)}" fill="#bcd28a" filter="url(#bl1)"/>${st}</g>`;
+    }
+    lilySet('lyhong', DEFS, sorbonne, (L) => lbud(L, 'bud', '#e9a7bc'), ribbon('#f3c9d6', '#e3a2b7', '#fbe3ea'));
+  }
+
+  /* ---------- LY KÉP TRẮNG VIỀN HỒNG ---------- */
+  {
+    const DEFS = BASEFX([.9, .8, .84], [.5, .64, .5]) + HL('#d08aa0') +
+      lin('pA', [[0, '#dfe8c4'], [.16, '#fbf7f2'], [.6, '#ffffff'], [.9, '#fbe6ec'], [1, '#f5c8d5']]) +
+      lin('pB', [[0, '#d2dfb0'], [.3, '#f7f4ec'], [1, '#fdf3f6']]) +
+      lin('bud', [[0, '#a9c08a'], [.5, '#e7eccf'], [1, '#f6dde5']]) +
+      lin('lf', [[0, '#2c5735'], [.55, '#457a48'], [1, '#79a464']]) +
+      lin('lf2', [[0, '#386343'], [1, '#93b97c']]);
+    /* nhiều tầng cánh: tầng ngoài 6 cánh rộng, tầng giữa 6 cánh lệch 30°, tầng trong cánh nhỏ cụp vào; không nhị */
+    function roselily(seed, L = 64, tilt = .82) {
+      const r = rnd(seed), v = () => r() - .5, off = v() * 30;
+      let s = '';
+      const T = (a, Lk, wk, i, g = 'pA') => tepal(0, 0, a, L * Lk, L * wk, { g, wave: .35, k: 3, seed: seed + i * 3, bend: (i % 2 ? 1 : -1) * .05, edge: '#f3b9ca', vc: '#e9b7c6', vo: .35 });
+      for (let i = 0; i < 6; i++) s += T(off + i * 60 + v() * 8, 1 + v() * .08, .34, i);
+      s += `<circle r="${f(L * .5)}" fill="#b98a95" opacity=".14" filter="url(#bl6)"/>`;
+      for (let i = 0; i < 6; i++) s += T(off + 30 + i * 60 + v() * 10, .74 + v() * .08, .32, i + 6);
+      s += `<circle r="${f(L * .32)}" fill="#b98a95" opacity=".14" filter="url(#bl3)"/>`;
+      for (let i = 0; i < 6; i++) s += T(off + 10 + i * 60 + v() * 14, .46 + v() * .08, .3, i + 12, 'pB');
+      return `<g transform="scale(1 ${tilt})">${s}<circle r="${f(L * .06)}" fill="#c8d89a" filter="url(#bl1)"/></g>`;
+    }
+    lilySet('lykep', DEFS, roselily, (L) => lbud(L, 'bud', '#f2c6d3'), ribbon('#eef0e6', '#d4dac6', '#f8f9f3'));
+  }
+
+  /* ---------- HOA RUM (CALLA) ---------- */
+  {
+    const DEFS = BASEFX([.86, .86, .8], [.5, .64, .5]) + HL('#b9b49c') +
+      lin('pO', [[0, '#a8bf7c'], [.14, '#e2e8c8'], [.4, '#fafaf3'], [1, '#ffffff']]) +
+      lin('pI', [[0, '#ece7cc'], [.45, '#f8f6ec'], [1, '#ffffff']]) +
+      lin('sp', [[0, '#d7a83a'], [1, '#f3d36a']]) +
+      lin('lf', [[0, '#2c5735'], [.55, '#457a48'], [1, '#79a464']]) +
+      lin('lf2', [[0, '#386343'], [1, '#93b97c']]);
+    /* mo hoa nhìn nghiêng ¾: gốc thuôn trên cuống, miệng loe hình phễu, mép trước cuộn ra, đầu nhọn quặp nhẹ */
+    function calla(S = 1, flip = 1) {
+      const outer = 'M0 0C-3 -20 -6 -40 -14 -58C-22 -74 -34 -82 -36 -92C-36 -100 -24 -106 -10 -112C2 -118 10 -128 14 -140C14 -126 16 -112 26 -100C34 -90 36 -80 28 -74C20 -66 12 -52 6 -32C4 -18 2 -8 0 0Z';
+      const inner = 'M-30 -92C-24 -102 -8 -108 4 -116C8 -106 14 -96 22 -88C26 -82 22 -78 14 -78C0 -78 -18 -82 -30 -92Z';
+      const lip = 'M-36 -92C-30 -82 -12 -76 6 -76C18 -76 26 -76 28 -74C22 -70 10 -68 -2 -70C-18 -72 -32 -80 -36 -92Z';
+      return `<g transform="scale(${S * flip} ${S})"><g filter="url(#p0)"><path d="${outer}" fill="url(#pO)"/></g>` +
+        `<g filter="url(#p1)"><path d="${inner}" fill="url(#pI)"/></g>` +
+        `<path d="M-3 -80Q-2 -90 0 -100" stroke="url(#sp)" stroke-width="4.6" stroke-linecap="round" fill="none"/>` +
+        `<g filter="url(#p2)"><path d="${lip}" fill="#ffffff"/></g>` +
+        `<path d="M-1 -6C-4 -30 -10 -52 -24 -74M1 -8C4 -32 10 -54 22 -72" stroke="#b9c39a" stroke-opacity=".5" stroke-width=".8" fill="none"/></g>`;
+    }
+    const cstem = (d, w = 5) => stem(d, w, '#557c43', '#b5cf8c');
+    /* cành rum: cuống cong nhẹ từ (x0,y0) tới gốc hoa (x1,y1); hoa nghiêng theo hướng cuống */
+    const C = (x0, y0, x1, y1, sc = 1, flip = 1, w = 5) => { const ang = Math.atan2(y1 - y0, x1 - x0) * 57.3 + 90; return cstem(`M${x0} ${y0}Q${f((x0 + x1) / 2 - (y1 - y0) * .06)} ${f((y0 + y1) / 2)} ${x1} ${y1}`, w) + at(x1, y1 + 2, ang, sc, calla(1, flip)); };
+    const aleaf = (x, y, rot, L, g = 'lf') => leaf(x, y, rot, L, L * .3, g, { gloss: true, mid: '#cfe0bd', side: true });
+    const T = [262, 470];
+    add('rum', 'bouquet', 520, 680, DEFS,
+      aleaf(240, 380, -30, 150) + aleaf(290, 380, 34, 140, 'lf2') +
+      [234, 246, 258, 270, 282, 294].map((x) => cstem(`M262 470Q${(262 + x) / 2} 560 ${x} 660`, 5)).join('') +
+      C(...T, 150, 262, 1.5, 1) + C(...T, 374, 256, 1.5, -1) + C(...T, 200, 210, 1.55, 1) + C(...T, 324, 204, 1.55, -1) + C(...T, 262, 182, 1.65, 1) + C(...T, 222, 290, 1.35, -1) + C(...T, 302, 286, 1.35, 1) +
+      at(262, 470, -4, 1, ribbon('#eef0e6', '#d4dac6', '#f8f9f3')), { trim: true, pad: 90 });
+    add('rum', 'corner', 420, 480, DEFS, aleaf(430, 10, -130, 200) + aleaf(400, 0, -100, 170, 'lf2') + C(440, 10, 250, 230, 1.3, 1, 5.5) + C(440, 60, 320, 300, 1.1, -1, 5));
+    add('rum', 'bloom', 600, 480, DEFS, aleaf(300, 440, -70, 170) + aleaf(300, 440, 64, 160, 'lf2') + C(290, 440, 196, 300, 1.7, 1, 5.5) + C(310, 440, 404, 296, 1.65, -1, 5.5) + C(300, 440, 300, 270, 1.85, 1, 5.5), { trim: true, pad: 90 });
+    add('rum', 'spread', 520, 520, DEFS, aleaf(0, 40, 130, 190) + C(0, 30, 260, 250, 1.45, -1, 6) + C(0, 100, 170, 330, 1.15, 1, 5));
+    add('rum', 'sprig', 300, 340, DEFS, C(150, 340, 146, 160, 1.15, 1, 4.6), { trim: true, pad: 90 });
+    add('rum', 'footer', 1200, 620, DEFS,
+      aleaf(600, 600, -80, 230) + aleaf(600, 600, 76, 220, 'lf2') + aleaf(200, 600, -60, 170, 'lf2') + aleaf(1000, 600, 62, 170) +
+      C(590, 610, 440, 470, 1.9, 1, 6) + C(610, 610, 760, 470, 1.9, -1, 6) + C(600, 610, 600, 440, 2.1, 1, 6.5) + C(200, 610, 140, 500, 1.5, 1, 5) + C(1000, 610, 1060, 500, 1.5, -1, 5));
+  }
 })();

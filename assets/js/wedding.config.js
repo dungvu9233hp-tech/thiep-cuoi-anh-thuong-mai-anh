@@ -3,6 +3,7 @@
    ========================================================================== */
 window.WEDDING = {
   // Mẫu thiệp: 'maudon' (Mẫu đơn) | 'lan' (Lan hồ điệp) | 'moclan' (Mộc lan) | 'tra' (Hoa trà trắng)
+  //           | 'lyhong' (Ly hồng Sorbonne) | 'lykep' (Ly kép trắng) | 'rum' (Hoa rum trắng)
   //           hoặc mẫu cũ 'sen' (Hồ sen) | 'la' (Vườn xanh) | 'phuong' (Song phượng).
   // Để trống '' khi còn đang chọn: trang chủ hiện màn hình chọn mẫu và thiệp có nút "Đổi mẫu".
   // Khi đã chốt, điền tên mẫu vào đây: trang chủ mở thẳng thiệp, nút "Đổi mẫu" tự ẩn.

@@ -1,6 +1,6 @@
 /* =========================================================================
    CÁC CONCEPT — màu, font và bố cục riêng
-   Bốn mẫu hoa (maudon, lan, moclan, tra) dùng chung bố cục "sen" (data-layout="sen").
+   Các mẫu hoa (maudon, lan, moclan, tra, lyhong, lykep, rum) dùng chung bố cục "sen" (data-layout="sen").
    sen    : Hồ sen — giấy kem, xanh rêu, sen hồng màu nước
    la     : Vườn xanh — trắng ngà, lá xanh xám, viền vàng kim
    phuong : Song phượng — giấy hồng đào, xanh rêu đậm, chữ Hỷ khối, phượng cắt giấy
@@ -276,6 +276,153 @@
   --btn2-ink: #fdfbf6;
   --nav-ink: #1f4d3c;
   --lb-bg: rgba(10, 22, 16, .94);
+  --f-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --f-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --f-body: 'Lora', Georgia, serif;
+}
+
+/* ============================== LY HỒNG SORBONNE — giấy trắng hồng, hồng mâm xôi, lá xanh ============================== */
+[data-concept="lyhong"] {
+  --bg: #ece3e2;
+  --col:
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(230, 150, 180, .16), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 60%, rgba(160, 190, 140, .1), transparent 70%),
+    #faf5f3;
+  --band-ink: #80264c;
+  --band-soft: #946478;
+  --kicker: #d0789a;
+  --orn: #d9a3b8;
+  --orn-2: #a8577a;
+  --card: #fdf9f8;
+  --card-2: #f3e7ea;
+  --card-hi: #ffffff;
+  --card-edge: #a8577a;
+  --paper-fill: #fcf7f6;
+  --ink: #4a2a37;
+  --ink-soft: #7d6270;
+  --acc: #9c2f5c;
+  --acc-2: #b84a76;
+  --acc-ink: #fdfbf6;
+  --shade: #2c1220;
+  --deco-op: .34;
+  --heart: #d0789a;
+  --letter-ring: #f1e5e7;
+  --intro-bg: radial-gradient(ellipse 80% 60% at 50% 45%, #fdf9f7 0%, #f5ebeb 55%, #eadedd 100%);
+  --intro-ink: #80264c;
+  --intro-soft: #946478;
+  --intro-accent: #d0789a;
+  --intro-line: #d9a3b8;
+  --glow: rgba(245, 190, 210, .6);
+  --flash: #fff5f8;
+  --env-ink: #9c2f5c;
+  --seal-bg: radial-gradient(circle at 32% 28%, #ffe0ea 0%, #ec9ab8 30%, #c2507e 65%, #8a2550 100%);
+  --seal-ink: #fffaf6;
+  --seal-rim-1: #c25f86;
+  --seal-rim-2: #9c2f5c;
+  --btn-open-bg: linear-gradient(180deg, #b84a76, #9c2f5c);
+  --btn-open-ink: #fdfbf6;
+  --btn2-bg: linear-gradient(180deg, #b84a76, #9c2f5c);
+  --btn2-ink: #fdfbf6;
+  --nav-ink: #9c2f5c;
+  --lb-bg: rgba(34, 12, 22, .94);
+  --f-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --f-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --f-body: 'Lora', Georgia, serif;
+}
+
+/* ============================== LY KÉP TRẮNG — giấy trắng, xanh lá xám, hồng phớt ============================== */
+[data-concept="lykep"] {
+  --bg: #e6e8df;
+  --col:
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(240, 190, 205, .14), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 60%, rgba(160, 195, 150, .12), transparent 70%),
+    #f9faf5;
+  --band-ink: #3d5a42;
+  --band-soft: #6d8270;
+  --kicker: #c98a9a;
+  --orn: #a9bfa2;
+  --orn-2: #7d9a78;
+  --card: #fdfdfa;
+  --card-2: #eef0e8;
+  --card-hi: #ffffff;
+  --card-edge: #62855f;
+  --paper-fill: #fbfbf7;
+  --ink: #2f3d31;
+  --ink-soft: #66746a;
+  --acc: #4a6b4f;
+  --acc-2: #62855f;
+  --acc-ink: #fdfbf6;
+  --shade: #18241a;
+  --deco-op: .34;
+  --heart: #d695a8;
+  --letter-ring: #ecefe5;
+  --intro-bg: radial-gradient(ellipse 80% 60% at 50% 45%, #fdfdf9 0%, #f2f4ec 55%, #e5e8de 100%);
+  --intro-ink: #3d5a42;
+  --intro-soft: #6d8270;
+  --intro-accent: #c98a9a;
+  --intro-line: #a9bfa2;
+  --glow: rgba(245, 205, 215, .55);
+  --flash: #fbfdf8;
+  --env-ink: #4a6b4f;
+  --seal-bg: radial-gradient(circle at 32% 28%, #fde6ed 0%, #eab1c2 30%, #c98a9a 65%, #9a5a6c 100%);
+  --seal-ink: #fffaf6;
+  --seal-rim-1: #c98a9a;
+  --seal-rim-2: #a96a7c;
+  --btn-open-bg: linear-gradient(180deg, #62855f, #4a6b4f);
+  --btn-open-ink: #fdfbf6;
+  --btn2-bg: linear-gradient(180deg, #62855f, #4a6b4f);
+  --btn2-ink: #fdfbf6;
+  --nav-ink: #4a6b4f;
+  --lb-bg: rgba(16, 24, 18, .94);
+  --f-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --f-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --f-body: 'Lora', Georgia, serif;
+}
+
+/* ============================== HOA RUM TRẮNG — giấy trắng, xanh ô liu đậm, vàng sâm panh ============================== */
+[data-concept="rum"] {
+  --bg: #e7e7e1;
+  --col:
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(215, 200, 150, .12), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 60%, rgba(170, 190, 160, .1), transparent 70%),
+    #fafaf6;
+  --band-ink: #2e3a2b;
+  --band-soft: #68705f;
+  --kicker: #a88d52;
+  --orn: #c4ad78;
+  --orn-2: #8f7845;
+  --card: #fdfdfb;
+  --card-2: #efefe9;
+  --card-hi: #ffffff;
+  --card-edge: #4d5c46;
+  --paper-fill: #fbfbf8;
+  --ink: #262d23;
+  --ink-soft: #5f665a;
+  --acc: #33402f;
+  --acc-2: #4d5c46;
+  --acc-ink: #fdfbf6;
+  --shade: #161a14;
+  --deco-op: .34;
+  --heart: #a88d52;
+  --letter-ring: #eeeee8;
+  --intro-bg: radial-gradient(ellipse 80% 60% at 50% 45%, #fdfdfb 0%, #f3f3ee 55%, #e6e6df 100%);
+  --intro-ink: #2e3a2b;
+  --intro-soft: #68705f;
+  --intro-accent: #a88d52;
+  --intro-line: #c4ad78;
+  --glow: rgba(240, 225, 180, .5);
+  --flash: #fcfbf5;
+  --env-ink: #33402f;
+  --seal-bg: radial-gradient(circle at 32% 28%, #f6ecd0 0%, #d9c08a 30%, #b0955a 65%, #7d6838 100%);
+  --seal-ink: #fffaf6;
+  --seal-rim-1: #b0955a;
+  --seal-rim-2: #8f7845;
+  --btn-open-bg: linear-gradient(180deg, #4d5c46, #33402f);
+  --btn-open-ink: #fdfbf6;
+  --btn2-bg: linear-gradient(180deg, #4d5c46, #33402f);
+  --btn2-ink: #fdfbf6;
+  --nav-ink: #33402f;
+  --lb-bg: rgba(16, 18, 14, .94);
   --f-script: 'Great Vibes', 'Brush Script MT', cursive;
   --f-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
   --f-body: 'Lora', Georgia, serif;

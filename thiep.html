@@ -14,7 +14,7 @@
   <script src="assets/js/wedding.config.js"></script>
   <script>
     (function () {
-      var q = new URLSearchParams(location.search), list = ['maudon', 'lan', 'moclan', 'tra', 'sen', 'la', 'phuong'];
+      var q = new URLSearchParams(location.search), list = ['maudon', 'lan', 'moclan', 'tra', 'lyhong', 'lykep', 'rum', 'sen', 'la', 'phuong'];
       var c = (q.get('c') || '').toLowerCase();
       if (list.indexOf(c) < 0) c = list.indexOf((window.WEDDING || {}).concept) >= 0 ? window.WEDDING.concept : 'sen';
       var d = document.documentElement;

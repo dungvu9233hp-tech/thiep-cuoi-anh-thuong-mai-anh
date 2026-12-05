@@ -13,7 +13,7 @@
   <script>
     /* Đã chốt mẫu (concept trong wedding.config.js) hoặc link có ?c= → mở thẳng thiệp */
     (function () {
-      var q = new URLSearchParams(location.search), W = window.WEDDING || {}, list = ['maudon', 'lan', 'moclan', 'tra', 'sen', 'la', 'phuong'];
+      var q = new URLSearchParams(location.search), W = window.WEDDING || {}, list = ['maudon', 'lan', 'moclan', 'tra', 'lyhong', 'lykep', 'rum', 'sen', 'la', 'phuong'];
       if (list.indexOf(W.concept) >= 0 || list.indexOf(q.get('c')) >= 0) location.replace('thiep.html' + location.search);
     })();
   </script>
@@ -85,19 +85,21 @@
 <body>
   <header class="top">
     <h1>Chọn mẫu thiệp cho <i id="couple">Anh Thương &amp; Mai Anh</i></h1>
-    <p>Bốn loài hoa trên cùng một bố cục: giấy kem, khung thẻ, bó hoa thắt nơ, phong bì niêm sáp. Hiệu ứng và tính năng giống nhau, chỉ khác hoa và màu. Bấm vào một mẫu để mở thiệp đầy đủ.</p>
+    <p>Các loài hoa trên cùng một bố cục: giấy kem, khung thẻ, bó hoa thắt nơ, phong bì niêm sáp. Hiệu ứng và tính năng giống nhau, chỉ khác hoa và màu. Bấm vào một mẫu để mở thiệp đầy đủ.</p>
   </header>
 
   <main>
     <div class="group"><h2>Mẫu hoa</h2><p>Mẫu đơn, lan hồ điệp, mộc lan, hoa trà trắng</p></div>
     <div class="grid" id="grid"></div>
+    <div class="group group--old"><h2>Hoa ly</h2><p>Ba giống đang được chuộng cho tiệc cưới: ly kép, ly Sorbonne, hoa rum</p></div>
+    <div class="grid grid--old" id="gridLy"></div>
     <div class="group group--old"><h2>Mẫu trước</h2><p>Hồ sen, Vườn xanh, Song phượng vẫn giữ để so sánh</p></div>
     <div class="grid grid--old" id="gridOld"></div>
   </main>
 
   <section class="note">
     <p>Thiệp tự trượt xuống khi khách không chạm vào màn hình khoảng 5 giây; khách chạm hoặc cuộn là dừng ngay.</p>
-    <p>Khi đã chốt mẫu, đặt <code>concept</code> là <code>'maudon'</code>, <code>'lan'</code>, <code>'moclan'</code>, <code>'tra'</code> (hoặc mẫu cũ <code>'sen'</code>, <code>'la'</code>, <code>'phuong'</code>) trong <code>assets/js/wedding.config.js</code>: link chính sẽ mở thẳng thiệp đó và nút "Đổi mẫu" tự ẩn.</p>
+    <p>Khi đã chốt mẫu, đặt <code>concept</code> là <code>'maudon'</code>, <code>'lan'</code>, <code>'moclan'</code>, <code>'tra'</code>, <code>'lykep'</code>, <code>'lyhong'</code>, <code>'rum'</code> (hoặc mẫu cũ <code>'sen'</code>, <code>'la'</code>, <code>'phuong'</code>) trong <code>assets/js/wedding.config.js</code>: link chính sẽ mở thẳng thiệp đó và nút "Đổi mẫu" tự ẩn.</p>
   </section>
 
   <script>
@@ -113,6 +115,11 @@
       { id: 'lan', name: 'Lan hồ điệp', mood: 'Cành lan trắng họng tím, lá dày bóng, sáp tím cà.', tint: '#ebe7e5', btn: '#6a2c55', ink: '#fdfbf8', sw: ['#6a2c55', '#e9d2e8', '#f9f7f6'] },
       { id: 'moclan', name: 'Mộc lan', mood: 'Mộc lan hồng nhạt trên cành nâu trần, giấy kem ấm.', tint: '#eae1d5', btn: '#6b4c42', ink: '#fdf9f4', sw: ['#6b4c42', '#e6b3c0', '#f7f1e8'] },
       { id: 'tra', name: 'Hoa trà trắng', mood: 'Trà trắng cánh kép, lá xanh bóng, sáp lục bảo.', tint: '#e8e6dd', btn: '#1f4d3c', ink: '#fbfaf5', sw: ['#1f4d3c', '#ffffff', '#b89b5e'] }
+    ];
+    const LILIES = [
+      { id: 'lykep', name: 'Ly kép trắng', mood: 'Ly kép (Roselily) trắng viền hồng, nhiều tầng cánh, không phấn.', tint: '#e9ebe3', btn: '#4a6b4f', ink: '#fbfbf7', sw: ['#4a6b4f', '#f5c8d5', '#ffffff'] },
+      { id: 'lyhong', name: 'Ly hồng Sorbonne', mood: 'Ly Sorbonne hồng đốm, nhị nâu cam, lá mác xanh.', tint: '#eee6e4', btn: '#9c2f5c', ink: '#fdf8f8', sw: ['#9c2f5c', '#ee95b3', '#faf5f3'] },
+      { id: 'rum', name: 'Hoa rum trắng', mood: 'Bó rum trắng cổ dài, tối giản, sáp vàng sâm panh.', tint: '#e9e9e3', btn: '#33402f', ink: '#fbfbf7', sw: ['#33402f', '#ffffff', '#c4ad78'] }
     ];
     const CONCEPTS = [
       { id: 'sen', name: 'Hồ sen', mood: 'Sen hồng màu nước trên giấy kem, phong bì niêm sáp hồng.', tint: '#ece4d2', btn: '#527633', ink: '#fcf9ef', sw: ['#527633', '#f2a3b6', '#f6f1e2'] },
@@ -132,6 +139,7 @@
         <a class="go" href="${link(c.id)}">Mở thiệp ${esc(c.name)}</a>
       </article>`).join('');
     document.getElementById('grid').innerHTML = cards(FLOWERS);
+    document.getElementById('gridLy').innerHTML = cards(LILIES);
     document.getElementById('gridOld').innerHTML = cards(CONCEPTS);
 
     const fit = (ph) => { const f = ph.querySelector('iframe'); f.style.setProperty('--s', ph.clientWidth / 390); };
